@@ -1,7 +1,7 @@
 <template>
   <q-page padding>
     <div class="sadrzaj-stranice q-gutter-y-md">
-      <!-- Kartica za zonu kontrole, kameru i unos registarske oznake -->
+      <!-- Kartica za zonu kontrole, kameru uživo i unos registarske oznake -->
       <q-card class="kartica-mob q-pa-md">
         <div class="text-h6 text-weight-bold q-mb-sm">{{ $t('kontrola.naslov') }}</div>
 
@@ -23,9 +23,40 @@
           <template #prepend><q-icon name="map" color="primary" /></template>
         </q-select>
 
-        <!-- Pregled fotografije s kamere (običan <img> radi podrške za Android file URI) -->
-        <div v-if="foto" class="q-mb-sm relative-position">
-          <img :src="foto" class="pregled-kamere" alt="Fotografija vozila" />
+        <!-- 1. Prikaz kamere uživo (Live Scan) -->
+        <div v-if="liveAktivan" class="pregled-kamere-spremnik relative-position q-mb-sm">
+          <div class="pregled-kamere-okvir full-width">
+            <video ref="videoEl" autoplay playsinline muted class="live-video" />
+            <div v-if="liveBboxStil" class="anpr-bbox" :style="liveBboxStil" />
+            <div class="live-oznaka-gore">
+              <q-spinner-dots color="light-green-4" size="16px" />
+              <span>{{ $t('kontrola.liveSkeniranjeAktivno') }}</span>
+              <span v-if="liveZadnjeVrijemeMs != null" class="text-light-green-3">
+                · {{ $t('kontrola.vrijemeObrade', { ms: Math.round(liveZadnjeVrijemeMs) }) }}
+              </span>
+            </div>
+          </div>
+          <q-btn
+            round
+            dense
+            size="sm"
+            icon="close"
+            color="negative"
+            class="absolute-top-right q-ma-xs"
+            @click="zaustaviLive"
+          />
+        </div>
+
+        <!-- 2. Prikaz uslikane / učitane fotografije sa zelenim okvirom detekcije (bbox) -->
+        <div v-else-if="foto" class="pregled-kamere-spremnik relative-position q-mb-sm">
+          <div class="pregled-kamere-okvir">
+            <img :src="foto" class="pregled-kamere" alt="Fotografija vozila" />
+            <div v-if="fotoBboxStil" class="anpr-bbox" :style="fotoBboxStil">
+              <span v-if="anprOcitano" class="anpr-bbox__oznaka">
+                {{ anprOcitano }} · {{ Math.round((anprPouzdanost ?? 0) * 100) }}%
+              </span>
+            </div>
+          </div>
           <q-btn
             round
             dense
@@ -36,16 +67,30 @@
             @click="oslobodiFoto"
           />
         </div>
+
+        <!-- 3. Prazan okvir kamere -->
         <div v-else class="okvir-kamere q-pa-lg text-center rounded-borders q-mb-sm">
-          <q-icon name="photo_camera" size="44px" color="grey-5" />
+          <q-icon name="document_scanner" size="44px" color="grey-5" />
           <div class="text-caption text-grey-7 q-mt-xs">{{ $t('kontrola.uputaKamera') }}</div>
         </div>
 
-        <!-- Gumbi kamera i galerija (@capacitor/camera) -->
-        <div class="row q-col-gutter-sm q-mb-md">
+        <!-- Glavni gumb: Skeniraj uživo (AI) -->
+        <q-btn
+          unelevated
+          :color="liveAktivan ? 'negative' : 'secondary'"
+          :icon="liveAktivan ? 'videocam_off' : 'center_focus_strong'"
+          no-caps
+          size="md"
+          class="full-width q-mb-sm"
+          :label="liveAktivan ? $t('kontrola.zaustaviSkeniranje') : $t('kontrola.skenirajUzivo')"
+          @click="liveAktivan ? zaustaviLive() : pokreniLive()"
+        />
+
+        <!-- Sekundarni gumbi: Uslikaj i Galerija (@capacitor/camera) -->
+        <div class="row q-col-gutter-sm q-mb-sm">
           <div class="col-6">
             <q-btn
-              unelevated
+              outline
               color="primary"
               icon="photo_camera"
               no-caps
@@ -66,6 +111,15 @@
             />
           </div>
         </div>
+
+        <!-- Brza sklopka za automatsku provjeru naplate nakon očitanja -->
+        <q-toggle
+          v-model="postavke.autoProvjeraAnpr"
+          dense
+          color="primary"
+          :label="$t('kontrola.autoProvjeraLabel')"
+          class="q-mb-md text-caption"
+        />
 
         <!-- Status automatskog AI prepoznavanja tablice -->
         <q-banner v-if="ocitavamTablicu" dense rounded class="bg-blue-1 text-primary q-mb-md">
@@ -98,7 +152,7 @@
               (v) => !!v?.trim() || $t('greske.obavezno'),
               (v) => normalizirajRegistraciju(v).length >= 3 || $t('greske.neispravnaTablica'),
             ]"
-            @update:model-value="(v) => (registracija = urediUnosRegistracije(v))"
+            @update:model-value="naRucnuPromjenuTablice"
           >
             <template #prepend><q-icon name="directions_car" color="primary" /></template>
             <template v-if="registracija" #append>
@@ -106,7 +160,7 @@
             </template>
           </q-input>
 
-          <!-- Prikaz ANPR telemetrije kad je tablica automatski očitana -->
+          <!-- Prikaz ANPR telemetrije i vremena obrade kad je tablica automatski očitana -->
           <div v-if="anprOcitano" class="row items-center q-gutter-xs q-mb-md">
             <q-chip dense color="blue-1" text-color="primary" icon="smart_toy">
               {{
@@ -115,6 +169,15 @@
                   postotak: Math.round((anprPouzdanost ?? 0) * 100),
                 })
               }}
+            </q-chip>
+            <q-chip
+              v-if="anprVrijemeMs != null"
+              dense
+              color="green-1"
+              text-color="positive"
+              icon="speed"
+            >
+              {{ $t('kontrola.vrijemeObrade', { ms: Math.round(anprVrijemeMs) }) }}
             </q-chip>
             <q-chip v-if="jeRucnoIspravljeno" dense color="amber-2" text-color="dark" icon="edit">
               {{ $t('kontrola.anprIspravljeno') }}
@@ -338,7 +401,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import { Capacitor } from '@capacitor/core'
@@ -369,10 +432,22 @@ const rezultat = ref(null)
 const napomena = ref('')
 const lokacija = ref(null)
 
-// ANPR telemetrija i DPK
+// ANPR telemetrija, bbox okvir, latencija i DPK
 const anprOcitano = ref(null)
 const anprPouzdanost = ref(null)
+const anprBbox = ref(null)
+const anprVrijemeMs = ref(null)
 const izdajDpk = ref(false)
+
+// Live Scan (kamera uživo)
+const liveAktivan = ref(false)
+const videoEl = ref(null)
+const liveBbox = ref(null)
+const liveZadnjeVrijemeMs = ref(null)
+let liveStream = null
+let liveTimer = null
+let liveZahtjevUTijeku = false
+let liveUzastopneGreske = 0
 
 const trazimLokaciju = ref(false)
 const ocitavamTablicu = ref(false)
@@ -380,6 +455,20 @@ const provjeravam = ref(false)
 const spremam = ref(false)
 
 const OPCIJE_SLIKE = { quality: 70, webUseInput: true }
+
+function bboxUStil(bbox) {
+  if (!Array.isArray(bbox) || bbox.length !== 4) return null
+  const [x1, y1, x2, y2] = bbox
+  return {
+    left: `${(x1 * 100).toFixed(2)}%`,
+    top: `${(y1 * 100).toFixed(2)}%`,
+    width: `${Math.max(2, (x2 - x1) * 100).toFixed(2)}%`,
+    height: `${Math.max(2, (y2 - y1) * 100).toFixed(2)}%`,
+  }
+}
+
+const fotoBboxStil = computed(() => bboxUStil(anprBbox.value))
+const liveBboxStil = computed(() => bboxUStil(liveBbox.value))
 
 const opcijeZona = computed(() => [
   { label: t('kontrola.sveZone'), value: null },
@@ -436,13 +525,21 @@ const iznosDpk = computed(() => {
   return 15.0
 })
 
+function naRucnuPromjenuTablice(v) {
+  registracija.value = urediUnosRegistracije(v)
+  // Ako kontrolor ručno izmijeni tablicu, brišemo stari rezultat da ne ostane pogrešan status
+  if (rezultat.value) {
+    rezultat.value = null
+    izdajDpk.value = false
+  }
+}
+
 async function ucitajZone() {
   try {
     zone.value = online.value ? await dohvatiZone(true) : dohvatiCacheZona()
   } catch {
     zone.value = dohvatiCacheZona()
   }
-  // Ako je spremljena zona uklonjena ili deaktivirana, resetiraj na "Sve zone"
   if (
     postavke.aktivnaZonaKontroleId != null &&
     !zone.value.some((z) => z.id === postavke.aktivnaZonaKontroleId)
@@ -456,6 +553,7 @@ function oslobodiFoto() {
     URL.revokeObjectURL(foto.value)
   }
   foto.value = null
+  anprBbox.value = null
 }
 
 function mozePrikazatiSliku(url) {
@@ -467,10 +565,166 @@ function mozePrikazatiSliku(url) {
   })
 }
 
+async function primijeniAnprRezultat(anpr) {
+  const procitano = urediUnosRegistracije(anpr.registracija)
+  registracija.value = procitano
+  anprOcitano.value = procitano
+  anprPouzdanost.value = anpr.pouzdanost ?? null
+  anprBbox.value = anpr.bbox ?? null
+  anprVrijemeMs.value = anpr.vrijemeMs ?? null
+  const postotak = Math.round((anpr.pouzdanost ?? 0) * 100)
+  $q.notify({
+    type: 'positive',
+    message: t('kontrola.anprPrepoznato', { reg: procitano, postotak }),
+    timeout: 2500,
+  })
+  // Automatska provjera statusa naplate u bazi ako je uključena (uz mogućnost ručnog ispravka)
+  if (
+    online.value &&
+    postavke.autoProvjeraAnpr &&
+    normalizirajRegistraciju(procitano).length >= 3
+  ) {
+    await provjeri()
+  }
+}
+
+// ----- Live Scan (skeniranje u stvarnom vremenu putem video streama kamere) -----
+function zaustaviLive() {
+  if (liveTimer) {
+    clearTimeout(liveTimer)
+    liveTimer = null
+  }
+  if (liveStream) {
+    for (const track of liveStream.getTracks()) {
+      track.stop()
+    }
+    liveStream = null
+  }
+  liveAktivan.value = false
+  liveBbox.value = null
+  liveZadnjeVrijemeMs.value = null
+  liveZahtjevUTijeku = false
+  liveUzastopneGreske = 0
+}
+
+function snimiKadarIzVidea(video) {
+  const vw = video.videoWidth
+  const vh = video.videoHeight
+  if (!vw || !vh) return Promise.resolve(null)
+
+  const maxSirina = 960
+  const skala = vw > maxSirina ? maxSirina / vw : 1
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(vw * skala)
+  canvas.height = Math.round(vh * skala)
+  const ctx = canvas.getContext('2d')
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
+
+  return new Promise((resolve) => {
+    canvas.toBlob((blob) => resolve(blob), 'image/jpeg', 0.8)
+  })
+}
+
+async function skenirajJedanKadar() {
+  if (!liveAktivan.value || liveZahtjevUTijeku) return
+  const video = videoEl.value
+  if (!video || video.readyState < 2) {
+    liveTimer = setTimeout(skenirajJedanKadar, 400)
+    return
+  }
+
+  liveZahtjevUTijeku = true
+  try {
+    const blob = await snimiKadarIzVidea(video)
+    if (!blob || !liveAktivan.value) return
+
+    const anpr = await prepoznajRegistraciju(blob, { timeoutMs: 5000 })
+    liveUzastopneGreske = 0
+    liveZadnjeVrijemeMs.value = anpr.vrijemeMs ?? null
+    liveBbox.value = anpr.bbox ?? null
+
+    if (anpr.registracija && (anpr.pouzdanost ?? 0) >= 0.7) {
+      // Zamrzni kadar kao dokaznu fotografiju i zaustavi kameru uživo
+      zaustaviLive()
+      oslobodiFoto()
+      foto.value = URL.createObjectURL(blob)
+      rezultat.value = null
+      izdajDpk.value = false
+      await primijeniAnprRezultat(anpr)
+      return
+    }
+  } catch {
+    liveUzastopneGreske++
+    if (liveUzastopneGreske >= 3) {
+      zaustaviLive()
+      $q.notify({ type: 'warning', message: t('kontrola.anprGreska') })
+      return
+    }
+  } finally {
+    liveZahtjevUTijeku = false
+  }
+
+  if (liveAktivan.value) {
+    liveTimer = setTimeout(skenirajJedanKadar, 650)
+  }
+}
+
+async function pokreniLive() {
+  if (!navigator.mediaDevices?.getUserMedia) {
+    $q.notify({ type: 'warning', message: t('kontrola.liveKameraGreska') })
+    return
+  }
+
+  if (Capacitor.isNativePlatform()) {
+    try {
+      await Camera.requestPermissions({ permissions: ['camera'] })
+    } catch {
+      // nastavi s getUserMedia ako plugin ne vrati dopuštenja
+    }
+  }
+
+  try {
+    liveStream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: { ideal: 'environment' },
+        width: { ideal: 1280 },
+        height: { ideal: 720 },
+      },
+      audio: false,
+    })
+  } catch {
+    $q.notify({ type: 'warning', message: t('kontrola.liveKameraGreska') })
+    return
+  }
+
+  oslobodiFoto()
+  rezultat.value = null
+  anprOcitano.value = null
+  anprPouzdanost.value = null
+  anprVrijemeMs.value = null
+  izdajDpk.value = false
+  liveUzastopneGreske = 0
+  liveAktivan.value = true
+
+  await nextTick()
+  if (videoEl.value) {
+    videoEl.value.srcObject = liveStream
+    try {
+      await videoEl.value.play()
+    } catch {
+      // autoplay će pokrenuti stream
+    }
+  }
+
+  liveTimer = setTimeout(skenirajJedanKadar, 500)
+}
+
 async function postaviSliku(slika) {
+  zaustaviLive()
   oslobodiFoto()
   anprOcitano.value = null
   anprPouzdanost.value = null
+  anprVrijemeMs.value = null
   izdajDpk.value = false
 
   const izvor = slika.webPath || (slika.uri ? Capacitor.convertFileSrc(slika.uri) : null)
@@ -509,17 +763,9 @@ async function postaviSliku(slika) {
     try {
       const anpr = await prepoznajRegistraciju(foto.value)
       if (anpr.registracija) {
-        const procitano = urediUnosRegistracije(anpr.registracija)
-        registracija.value = procitano
-        anprOcitano.value = procitano
-        anprPouzdanost.value = anpr.pouzdanost ?? null
-        const postotak = Math.round((anpr.pouzdanost ?? 0) * 100)
-        $q.notify({
-          type: 'positive',
-          message: t('kontrola.anprPrepoznato', { reg: procitano, postotak }),
-          timeout: 2500,
-        })
+        await primijeniAnprRezultat(anpr)
       } else {
+        anprVrijemeMs.value = anpr.vrijemeMs ?? null
         $q.notify({ type: 'info', message: t('kontrola.anprNijePronadena') })
       }
     } catch {
@@ -531,6 +777,7 @@ async function postaviSliku(slika) {
 }
 
 async function uslikaj() {
+  zaustaviLive()
   try {
     const slika = await Camera.takePhoto(OPCIJE_SLIKE)
     await postaviSliku(slika)
@@ -540,6 +787,7 @@ async function uslikaj() {
 }
 
 async function izGalerije() {
+  zaustaviLive()
   try {
     const { results } = await Camera.chooseFromGallery(OPCIJE_SLIKE)
     if (results?.length) await postaviSliku(results[0])
@@ -676,14 +924,19 @@ async function podijeliRezultat() {
 }
 
 function ocistiSve() {
+  zaustaviLive()
   oslobodiFoto()
   registracija.value = ''
   rezultat.value = null
   napomena.value = ''
   anprOcitano.value = null
   anprPouzdanost.value = null
+  anprVrijemeMs.value = null
   izdajDpk.value = false
 }
 
-onUnmounted(oslobodiFoto)
+onUnmounted(() => {
+  zaustaviLive()
+  oslobodiFoto()
+})
 </script>

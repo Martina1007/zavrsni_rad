@@ -131,7 +131,14 @@ export default {
     zonaKontrole: 'Aktivna zona kontrole',
     sveZone: 'Sve zone (samo prikaži zonu karte)',
     zonaKontroleUputa: 'Odaberite zonu u kojoj se trenutno nalazite (pamti se)',
-    uputaKamera: 'Fotografirajte registarsku oznaku vozila ili odaberite sliku iz galerije',
+    uputaKamera: 'Pokrenite kameru uživo, fotografirajte tablicu ili odaberite sliku iz galerije',
+    skenirajUzivo: 'Skeniraj uživo (AI)',
+    zaustaviSkeniranje: 'Zaustavi skeniranje',
+    liveSkeniranjeAktivno: 'Usmjerite kameru prema registarskoj oznaci...',
+    liveKameraGreska:
+      'Kamera uživo nije dostupna (provjerite dopuštenje kamere) — koristite gumb Uslikaj.',
+    autoProvjeraLabel: 'Automatski provjeri naplatu nakon očitanja',
+    vrijemeObrade: '{ms} ms',
     uslikaj: 'Uslikaj',
     galerija: 'Galerija',
     upisiTablicu: 'Registarska oznaka vozila',
@@ -206,6 +213,9 @@ export default {
     autoLokacijaOpis: 'Automatski bilježi lokaciju pri plaćanju i kontroli',
     zadanaTablica: 'Zadana registarska oznaka',
     zadanaTablicaOpis: 'Automatski se popunjava pri kupnji nove karte',
+    autoProvjeraAnpr: 'Automatska provjera nakon AI očitanja',
+    autoProvjeraAnprOpis:
+      'Odmah provjerava status naplate u bazi čim ANPR prepozna tablicu (uz mogućnost ručnog ispravka)',
     anprAdresa: 'ANPR (AI) servis',
     anprUrediNaslov: 'Wi-Fi / Hotspot adresa ANPR servisa',
     anprUrediPoruka:

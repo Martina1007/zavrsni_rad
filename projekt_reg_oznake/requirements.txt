@@ -1,0 +1,9 @@
+# ANPR (YOLOv5s + fast-plate-ocr) REST API poslužitelj
+fastapi>=0.115.0
+uvicorn>=0.30.0
+python-multipart>=0.0.9
+ultralytics>=8.3.0
+fast-plate-ocr>=1.1.0
+pillow>=10.0.0
+numpy>=1.26.0
+pyyaml>=6.0.1

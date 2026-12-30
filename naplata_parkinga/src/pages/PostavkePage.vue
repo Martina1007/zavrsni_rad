@@ -57,7 +57,17 @@
             </q-item-section>
           </q-item>
 
-          <!-- 4. ANPR (AI) servis za kontrolora (prikaz adrese + olovka za Wi-Fi/hotspot IP + test veze) -->
+          <!-- 4. Automatska provjera naplate nakon AI očitanja (samo za kontrolora) -->
+          <q-item v-if="jeAdmin" tag="label">
+            <q-item-section avatar><q-icon name="bolt" color="primary" /></q-item-section>
+            <q-item-section>
+              <q-item-label>{{ $t('postavke.autoProvjeraAnpr') }}</q-item-label>
+              <q-item-label caption>{{ $t('postavke.autoProvjeraAnprOpis') }}</q-item-label>
+            </q-item-section>
+            <q-item-section side><q-toggle v-model="postavke.autoProvjeraAnpr" /></q-item-section>
+          </q-item>
+
+          <!-- 5. ANPR (AI) servis za kontrolora (prikaz adrese + olovka za Wi-Fi/hotspot IP + test veze) -->
           <q-item v-if="jeAdmin">
             <q-item-section avatar
               ><q-icon name="document_scanner" color="primary"

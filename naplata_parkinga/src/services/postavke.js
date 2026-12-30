@@ -9,6 +9,7 @@ const ZADANO = {
   zadanaRegistracija: '',
   zadanaDrzava: 'HR',
   aktivnaZonaKontroleId: null,
+  autoProvjeraAnpr: true,
   anprUrl: '',
 }
 

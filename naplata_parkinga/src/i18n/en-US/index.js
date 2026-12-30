@@ -131,7 +131,14 @@ export default {
     zonaKontrole: 'Active inspection zone',
     sveZone: 'All zones (show paid zone only)',
     zonaKontroleUputa: 'Select the zone you are currently inspecting (saved automatically)',
-    uputaKamera: 'Take a photo of the license plate or pick an image from gallery',
+    uputaKamera: 'Start live AI camera, take a photo, or pick an image from gallery',
+    skenirajUzivo: 'Live Scan (AI)',
+    zaustaviSkeniranje: 'Stop scanning',
+    liveSkeniranjeAktivno: 'Point the camera at the license plate...',
+    liveKameraGreska:
+      'Live camera is unavailable (check camera permission) — use Take photo instead.',
+    autoProvjeraLabel: 'Auto-check payment after plate recognition',
+    vrijemeObrade: '{ms} ms',
     uslikaj: 'Take photo',
     galerija: 'Gallery',
     upisiTablicu: 'Vehicle license plate',
@@ -207,6 +214,9 @@ export default {
     autoLokacijaOpis: 'Automatically capture location when paying or inspecting',
     zadanaTablica: 'Default license plate',
     zadanaTablicaOpis: 'Pre-filled automatically when buying a new ticket',
+    autoProvjeraAnpr: 'Auto-check after AI recognition',
+    autoProvjeraAnprOpis:
+      'Automatically checks payment status as soon as ANPR reads a plate (manual edit always available)',
     anprAdresa: 'ANPR (AI) service',
     anprUrediNaslov: 'Wi-Fi / Hotspot ANPR address',
     anprUrediPoruka:

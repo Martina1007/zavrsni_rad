@@ -12,7 +12,7 @@ def main():
         device = "cpu"
         print("GPU nije dostupan, treniram na CPU.")
 
-    # Učitavamo predtrenirani YOLO11s model (transfer learning)
+    # Učitavamo predtrenirani YOLOv5su model (transfer learning)
     model = YOLO("yolov5su.pt")
 
     # Pokrećemo treniranje na vlastitom datasetu

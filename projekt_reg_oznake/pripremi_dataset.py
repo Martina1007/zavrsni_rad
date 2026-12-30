@@ -92,10 +92,14 @@ with open(dataset / "data.yaml", "w", encoding="utf-8") as f:
 print("\nSadržaj data.yaml:")
 print((dataset / "data.yaml").read_text(encoding="utf-8"))
 
-#brza vizualna provjera 1 slike
+# brza vizualna provjera 1 slike
 import os
-os.environ["TCL_LIBRARY"] = r"C:\Users\Martina\AppData\Local\Programs\Python\Python313\tcl\tcl8.6"
-os.environ["TK_LIBRARY"] = r"C:\Users\Martina\AppData\Local\Programs\Python\Python313\tcl\tk8.6"
+import sys
+
+_tcl_dir = Path(sys.base_prefix) / "tcl"
+if (_tcl_dir / "tcl8.6").exists():
+    os.environ.setdefault("TCL_LIBRARY", str(_tcl_dir / "tcl8.6"))
+    os.environ.setdefault("TK_LIBRARY", str(_tcl_dir / "tk8.6"))
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from PIL import Image

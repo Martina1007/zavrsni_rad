@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+ulazni_podaci/
+dataset/
+test/
+rezultati_testa*/
+*.pt
+runs/detect/val*
+runs/detect/rezultati/moj_model/
+runs/detect/rezultati/yolo11n/
+runs/detect/rezultati/yolov8s/
+runs/detect/rezultati/yolov5s/weights/last.pt

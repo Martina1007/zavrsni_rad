@@ -1,10 +1,13 @@
 import os
 import re
+import sys
 from pathlib import Path
 
-# Popravak za tkinter prozore u Pythonu 3.13 unutar .venv-a
-os.environ["TCL_LIBRARY"] = r"C:\Users\Martina\AppData\Local\Programs\Python\Python313\tcl\tcl8.6"
-os.environ["TK_LIBRARY"] = r"C:\Users\Martina\AppData\Local\Programs\Python\Python313\tcl\tk8.6"
+# Dinamičko pronalaženje tcl/tk biblioteka za tkinter unutar .venv-a na Windowsima
+_tcl_dir = Path(sys.base_prefix) / "tcl"
+if (_tcl_dir / "tcl8.6").exists():
+    os.environ.setdefault("TCL_LIBRARY", str(_tcl_dir / "tcl8.6"))
+    os.environ.setdefault("TK_LIBRARY", str(_tcl_dir / "tk8.6"))
 
 import tkinter as tk
 from tkinter import filedialog
