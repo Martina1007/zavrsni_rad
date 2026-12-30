@@ -1,6 +1,7 @@
 r"""
 ANPR (Automatic Number Plate Recognition) REST API poslužitelj za mobilnu aplikaciju Naplata Parkinga ANPR.
-Koristi najbolji istrenirani YOLO model iz projekta (yolov5s: mAP@50 = 97.38%, mAP@50-95 = 81.95%)
+Koristi pobjednički istrenirani YOLO model prema End-to-End evaluaciji na 130 slika
+(yolo11n: 5.25 MB, najviši Exact Match i najniži CER, najbrži na CPU)
 i fast-plate-ocr (cct-s-v2-global-model) za čitanje registarskih oznaka.
 
 Pokretanje:
@@ -26,8 +27,8 @@ from ultralytics import YOLO
 from fast_plate_ocr import LicensePlateRecognizer
 
 BAZNA_MAPA = Path(__file__).resolve().parent
-MODEL_NAZIV = "yolov5s"
-MODEL_PUTANJA = BAZNA_MAPA / "runs" / "detect" / "rezultati" / "yolov5s" / "weights" / "best.pt"
+MODEL_NAZIV = "yolo11n"
+MODEL_PUTANJA = BAZNA_MAPA / "runs" / "detect" / "rezultati" / "yolo11n" / "weights" / "best.pt"
 OCR_MODEL_NAZIV = "cct-s-v2-global-model"
 
 MAX_IMAGE_BYTES = 10 * 1024 * 1024  # 10 MB maksimalna veličina ulazne fotografije
@@ -114,8 +115,14 @@ def prepoznaj_na_slici(slika: Image.Image):
             probs = pred.char_probs
             ocr_sig = float(np.mean(probs[: len(tekst)])) if (probs is not None and len(tekst) > 0) else 0.0
 
-            # Filter protiv naljepnica: 4-10 znakova, barem 1 brojka, OCR sigurnost >= 55%
-            if not (4 <= len(tekst) <= 10 and any(z.isdigit() for z in tekst) and ocr_sig >= 0.55):
+            # Pametni filtar protiv naljepnica (v4.1):
+            # - standardne tablice (s barem 1 znamenkom): 4-10 znakova i OCR sigurnost >= 55 %
+            # - personalizirane tablice bez znamenki (npr. IBRAHIM, HOTEL): 4-10 znakova, YOLO >= 70 % i OCR >= 90 %
+            ima_brojku = any(z.isdigit() for z in tekst)
+            je_valjana = (4 <= len(tekst) <= 10) and (
+                (ima_brojku and ocr_sig >= 0.55) or (float(yolo_sig) >= 0.70 and ocr_sig >= 0.90)
+            )
+            if not je_valjana:
                 continue
 
             # Normalizirane koordinate okvira (0..1) za precizno crtanje na bilo kojem ekranu
@@ -202,8 +209,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="ANPR API - Naplata Parkinga ANPR",
-    description="REST API za automatsko prepoznavanje registarskih oznaka (YOLOv5s + fast-plate-ocr)",
-    version="3.0.0",
+    description="REST API za automatsko prepoznavanje registarskih oznaka (YOLO11n + fast-plate-ocr)",
+    version="4.1.0",
     lifespan=lifespan,
 )
 
@@ -220,7 +227,7 @@ app.add_middleware(
 def health():
     return {
         "status": "ok",
-        "version": "3.0.0",
+        "version": "4.1.0",
         "model": MODEL_NAZIV,
         "ocr": OCR_MODEL_NAZIV,
         "device": "cuda" if stanje["device"] == 0 else "cpu",

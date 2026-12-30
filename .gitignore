@@ -24,7 +24,7 @@ projekt_reg_oznake/dataset/
 projekt_reg_oznake/rezultati_testa*/
 projekt_reg_oznake/*.pt
 
-# Zadržavamo samo metrike treniranja (results.csv, args.yaml) i odabrani finalni model (yolov5s/weights/best.pt)
+# Zadržavamo metrike treniranja (results.csv, args.yaml) i odabrane modele (yolo11n + yolov5s best.pt)
 projekt_reg_oznake/runs/*
 !projekt_reg_oznake/runs/detect/
 projekt_reg_oznake/runs/detect/*
@@ -35,3 +35,6 @@ projekt_reg_oznake/runs/detect/rezultati/*/*
 !projekt_reg_oznake/runs/detect/rezultati/yolov5s/weights/
 projekt_reg_oznake/runs/detect/rezultati/yolov5s/weights/*
 !projekt_reg_oznake/runs/detect/rezultati/yolov5s/weights/best.pt
+!projekt_reg_oznake/runs/detect/rezultati/yolo11n/weights/
+projekt_reg_oznake/runs/detect/rezultati/yolo11n/weights/*
+!projekt_reg_oznake/runs/detect/rezultati/yolo11n/weights/best.pt

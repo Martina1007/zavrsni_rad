@@ -219,11 +219,12 @@ def evaluiraj_model(naziv: str, putanja: Path, gt_podaci: list[dict], ocr, devic
 
 
 def generiraj_markdown(rezultati_gpu: list[dict], rezultati_cpu: list[dict], gpu_naziv: str):
+    prod = next((r for r in rezultati_gpu if r["model"].lower() == anpr_server.MODEL_NAZIV.lower()), rezultati_gpu[0])
     linije = [
         "# End-to-End evaluacija ANPR sustava (YOLO + fast-plate-ocr)",
         "",
-        f"- **Testni skup:** 38 neviđenih fotografija (`test_ground_truth.json`, ukupno **39** jasno čitljivih registarskih oznaka iz 9 europskih država)",
-        f"- **OCR model:** `{anpr_server.OCR_MODEL_NAZIV}` (alfabet: `0-9, A-Z`)",
+        f"- **Testni skup:** {prod['ukupno_slika']} neviđenih fotografija (`test_ground_truth.json`, ukupno **{prod['ukupno_gt_tablica']}** ručno verificiranih registarskih oznaka, uključujući rubne i komplicirane uzorke)",
+        f"- **Produkcijski model (`anpr_server.py`):** `{anpr_server.MODEL_NAZIV}` + `{anpr_server.OCR_MODEL_NAZIV}` (alfabet: `0-9, A-Z`)",
         f"- **Hardver za mjerenje:** {gpu_naziv} (CUDA) + CPU usporedba",
         "",
         "## 1. Usporedba End-to-End točnosti svih 4 YOLO modela",
@@ -262,8 +263,7 @@ def generiraj_markdown(rezultati_gpu: list[dict], rezultati_cpu: list[dict], gpu
             f"**{lat['ukupno_prosjek']}** | {lat['ukupno_medijan']} | {lat['ukupno_p95']} | {lat['fps_procjena']} |"
         )
 
-    # Detaljna analiza grešaka za produkcijski model (YOLOv5s)
-    prod = rezultati_gpu[0]
+    # Detaljna analiza grešaka za produkcijski model
     linije += [
         "",
         f"## 3. Detaljna analiza grešaka za produkcijski model ({prod['model']})",

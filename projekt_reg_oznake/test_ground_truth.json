@@ -2,43 +2,1185 @@
   "opis": "Ručno vizualno verificirane stvarne registarske oznake (ground truth) za 38 neviđenih testnih fotografija u mapi test/.",
   "napomena": "Oznake su normalizirane u ASCII format (bez razmaka, crtica i dijakritičkih znakova: Č→C, Š→S, Ž→Z) radi usporedbe s ANPR sustavom.",
   "slike": [
-    { "datoteka": "34851628.png", "tablice": ["M39A477"], "drzava": "BIH", "izvor": "platesmania", "uvjeti": "kosi kut, kombi" },
-    { "datoteka": "34883672.png", "tablice": ["030445"], "drzava": "HR", "izvor": "platesmania", "uvjeti": "policijska tablica, bočni kut" },
-    { "datoteka": "34887414.png", "tablice": ["M24A811"], "drzava": "BIH", "izvor": "platesmania", "uvjeti": "kombi, sjenovito" },
-    { "datoteka": "34888567.png", "tablice": ["OSNFSU2"], "drzava": "HR", "izvor": "platesmania", "uvjeti": "pokret / zamućenje, personalizirana tablica" },
-    { "datoteka": "34888950.png", "tablice": ["HV447HV"], "drzava": "HR", "izvor": "platesmania", "uvjeti": "žuta vojna tablica" },
-    { "datoteka": "34894190.png", "tablice": ["SB889JO"], "drzava": "HR", "izvor": "platesmania", "uvjeti": "kamion, mala tablica u kadru" },
-    { "datoteka": "34899727.png", "tablice": ["CK1611KS"], "drzava": "HR", "izvor": "platesmania", "uvjeti": "hrvatski dijakritik ČK, kosi kut" },
-    { "datoteka": "34900765.png", "tablice": ["GS087NP"], "drzava": "HR", "izvor": "platesmania", "uvjeti": "mala tablica, kosi kut" },
-    { "datoteka": "34907487.png", "tablice": ["ZG2335KI"], "drzava": "HR", "izvor": "platesmania", "uvjeti": "udaljeno vozilo, kosi kut" },
-    { "datoteka": "34908631.png", "tablice": ["GS0129K"], "drzava": "HR", "izvor": "platesmania", "uvjeti": "autobus, tamna pozadina" },
-    { "datoteka": "34917155.png", "tablice": ["788E617"], "drzava": "BIH", "izvor": "platesmania", "uvjeti": "makro snimka (tablica preko cijele širine)" },
-    { "datoteka": "34925075.png", "tablice": ["CK458JK"], "drzava": "HR", "izvor": "platesmania", "uvjeti": "hrvatski dijakritik ČK, zadnja tablica" },
-    { "datoteka": "34927051.png", "tablice": ["BRRP202"], "drzava": "MNE", "izvor": "platesmania", "uvjeti": "privremena crnogorska tablica s dvorednim RP/22" },
-    { "datoteka": "34933723.png", "tablice": ["GX567KS"], "drzava": "I", "izvor": "platesmania", "uvjeti": "kombi iz daljine" },
-    { "datoteka": "34934169.png", "tablice": ["NKDR837"], "drzava": "MNE", "izvor": "platesmania", "uvjeti": "snimljeno odozgo, kosi kut" },
-    { "datoteka": "34934807.png", "tablice": ["AB657SB"], "drzava": "AL", "izvor": "platesmania", "uvjeti": "kosi kut, jaka sjena" },
-    { "datoteka": "34938491.png", "tablice": ["BB654VK"], "drzava": "SRB", "izvor": "platesmania", "uvjeti": "noćno crveno osvjetljenje, kosi kut" },
-    { "datoteka": "34939628.png", "tablice": ["BG1443MI"], "drzava": "SRB", "izvor": "platesmania", "uvjeti": "snijeg, zimski uvjeti" },
-    { "datoteka": "eu_multi_0024.jpg", "tablice": ["TO27785D"], "drzava": "I", "izvor": "eu_multi", "uvjeti": "starodobna crna tablica u prvom planu + zaklonjeni auto u pozadini" },
-    { "datoteka": "eu_multi_0026.jpg", "tablice": ["9TTT54"], "drzava": "NL", "izvor": "eu_multi", "uvjeti": "žuta nizozemska tablica, kosi kut" },
-    { "datoteka": "hr_fer_0009.jpg", "tablice": ["ZG2877J"], "drzava": "HR", "izvor": "fer_hr", "uvjeti": "dvoredna kvadratna HR tablica" },
-    { "datoteka": "hr_fer_0069.jpg", "tablice": ["ZD403CK"], "drzava": "HR", "izvor": "fer_hr", "uvjeti": "standardna HR tablica, sjena" },
-    { "datoteka": "hr_fer_0087.jpg", "tablice": ["ZG9576AA"], "drzava": "HR", "izvor": "fer_hr", "uvjeti": "standardna HR tablica, blic/kontrast" },
-    { "datoteka": "hr_fer_0096.jpg", "tablice": ["ZG2462AE"], "drzava": "HR", "izvor": "fer_hr", "uvjeti": "kombi, tablica u sjeni" },
-    { "datoteka": "hr_fer_0097.jpg", "tablice": ["DU879BZ"], "drzava": "HR", "izvor": "fer_hr", "uvjeti": "standardna HR tablica" },
-    { "datoteka": "hr_fer_0105.jpg", "tablice": ["CA890BC"], "drzava": "I", "izvor": "fer_hr", "uvjeti": "talijanska tablica" },
-    { "datoteka": "hr_fer_0111.jpg", "tablice": ["032A163"], "drzava": "BIH", "izvor": "fer_hr", "uvjeti": "BIH tablica (3 znamenke - slovo - 3 znamenke)" },
-    { "datoteka": "hr_fer_0115.jpg", "tablice": ["RI545IC"], "drzava": "HR", "izvor": "fer_hr", "uvjeti": "standardna riječka HR tablica" },
-    { "datoteka": "hr_fer_0155.jpg", "tablice": ["M7037T"], "drzava": "D", "izvor": "fer_hr", "uvjeti": "njemačka izvozna tablica s crvenom trakom" },
-    { "datoteka": "hr_fer_0224.jpg", "tablice": ["ZG593ZH"], "drzava": "HR", "izvor": "fer_hr", "uvjeti": "kombi, standardna HR tablica" },
-    { "datoteka": "hr_fer_0303.jpg", "tablice": ["ZG4208I"], "drzava": "HR", "izvor": "fer_hr", "uvjeti": "dvoredna kvadratna HR tablica" },
-    { "datoteka": "hr_fer_0319.jpg", "tablice": ["SP495AP"], "drzava": "A", "izvor": "fer_hr", "uvjeti": "noćno / narančasto ulično osvjetljenje, kosi kut" },
-    { "datoteka": "hr_fer_0342.jpg", "tablice": ["OS001GS"], "drzava": "HR", "izvor": "fer_hr", "uvjeti": "standardna HR tablica" },
-    { "datoteka": "hr_fer_0364.jpg", "tablice": ["ZG4040J"], "drzava": "HR", "izvor": "fer_hr", "uvjeti": "standardna HR tablica s HR naljepnicom" },
-    { "datoteka": "hr_fer_0377.jpg", "tablice": ["ZG5687AR"], "drzava": "HR", "izvor": "fer_hr", "uvjeti": "blago nagnuta HR tablica" },
-    { "datoteka": "hr_fer_0386.jpg", "tablice": ["036J037"], "drzava": "BIH", "izvor": "fer_hr", "uvjeti": "kamion, mala BIH tablica" },
-    { "datoteka": "hr_fer_0474.jpg", "tablice": ["NG179AC", "ZG1734AJ"], "drzava": "HR", "izvor": "fer_hr", "uvjeti": "dva vozila u kadru (prednje + stražnje desno)" },
-    { "datoteka": "nl_eu_0092.jpg", "tablice": ["37NVK5"], "drzava": "NL", "izvor": "nl_eu", "uvjeti": "široki kadar, mala žuta NL tablica" }
+    {
+      "datoteka": "34851628.png",
+      "tablice": [
+        "M39A477"
+      ],
+      "drzava": "BIH",
+      "izvor": "platesmania",
+      "uvjeti": "kosi kut, kombi"
+    },
+    {
+      "datoteka": "34883672.png",
+      "tablice": [
+        "030445"
+      ],
+      "drzava": "HR",
+      "izvor": "platesmania",
+      "uvjeti": "policijska tablica, bočni kut"
+    },
+    {
+      "datoteka": "34887414.png",
+      "tablice": [
+        "M24A811"
+      ],
+      "drzava": "BIH",
+      "izvor": "platesmania",
+      "uvjeti": "kombi, sjenovito"
+    },
+    {
+      "datoteka": "34888567.png",
+      "tablice": [
+        "OSNFSU2"
+      ],
+      "drzava": "HR",
+      "izvor": "platesmania",
+      "uvjeti": "pokret / zamućenje, personalizirana tablica"
+    },
+    {
+      "datoteka": "34888950.png",
+      "tablice": [
+        "HV447HV"
+      ],
+      "drzava": "HR",
+      "izvor": "platesmania",
+      "uvjeti": "žuta vojna tablica"
+    },
+    {
+      "datoteka": "34894190.png",
+      "tablice": [
+        "SB889JO"
+      ],
+      "drzava": "HR",
+      "izvor": "platesmania",
+      "uvjeti": "kamion, mala tablica u kadru"
+    },
+    {
+      "datoteka": "34899727.png",
+      "tablice": [
+        "CK1611KS"
+      ],
+      "drzava": "HR",
+      "izvor": "platesmania",
+      "uvjeti": "hrvatski dijakritik ČK, kosi kut"
+    },
+    {
+      "datoteka": "34900765.png",
+      "tablice": [
+        "GS087NP"
+      ],
+      "drzava": "HR",
+      "izvor": "platesmania",
+      "uvjeti": "mala tablica, kosi kut"
+    },
+    {
+      "datoteka": "34907487.png",
+      "tablice": [
+        "ZG2335KI"
+      ],
+      "drzava": "HR",
+      "izvor": "platesmania",
+      "uvjeti": "udaljeno vozilo, kosi kut"
+    },
+    {
+      "datoteka": "34908631.png",
+      "tablice": [
+        "GS0129K"
+      ],
+      "drzava": "HR",
+      "izvor": "platesmania",
+      "uvjeti": "autobus, tamna pozadina"
+    },
+    {
+      "datoteka": "34917155.png",
+      "tablice": [
+        "788E617"
+      ],
+      "drzava": "BIH",
+      "izvor": "platesmania",
+      "uvjeti": "makro snimka (tablica preko cijele širine)"
+    },
+    {
+      "datoteka": "34925075.png",
+      "tablice": [
+        "CK458JK"
+      ],
+      "drzava": "HR",
+      "izvor": "platesmania",
+      "uvjeti": "hrvatski dijakritik ČK, zadnja tablica"
+    },
+    {
+      "datoteka": "34927051.png",
+      "tablice": [
+        "BRRP202"
+      ],
+      "drzava": "MNE",
+      "izvor": "platesmania",
+      "uvjeti": "privremena crnogorska tablica s dvorednim RP/22"
+    },
+    {
+      "datoteka": "34933723.png",
+      "tablice": [
+        "GX567KS"
+      ],
+      "drzava": "I",
+      "izvor": "platesmania",
+      "uvjeti": "kombi iz daljine"
+    },
+    {
+      "datoteka": "34934169.png",
+      "tablice": [
+        "NKDR837"
+      ],
+      "drzava": "MNE",
+      "izvor": "platesmania",
+      "uvjeti": "snimljeno odozgo, kosi kut"
+    },
+    {
+      "datoteka": "34934807.png",
+      "tablice": [
+        "AB657SB"
+      ],
+      "drzava": "AL",
+      "izvor": "platesmania",
+      "uvjeti": "kosi kut, jaka sjena"
+    },
+    {
+      "datoteka": "34938491.png",
+      "tablice": [
+        "BB654VK"
+      ],
+      "drzava": "SRB",
+      "izvor": "platesmania",
+      "uvjeti": "noćno crveno osvjetljenje, kosi kut"
+    },
+    {
+      "datoteka": "34939628.png",
+      "tablice": [
+        "BG1443MI"
+      ],
+      "drzava": "SRB",
+      "izvor": "platesmania",
+      "uvjeti": "snijeg, zimski uvjeti"
+    },
+    {
+      "datoteka": "eu_multi_0024.jpg",
+      "tablice": [
+        "TO27785D"
+      ],
+      "drzava": "I",
+      "izvor": "eu_multi",
+      "uvjeti": "starodobna crna tablica u prvom planu + zaklonjeni auto u pozadini"
+    },
+    {
+      "datoteka": "eu_multi_0026.jpg",
+      "tablice": [
+        "9TTT54"
+      ],
+      "drzava": "NL",
+      "izvor": "eu_multi",
+      "uvjeti": "žuta nizozemska tablica, kosi kut"
+    },
+    {
+      "datoteka": "hr_fer_0009.jpg",
+      "tablice": [
+        "ZG2877J"
+      ],
+      "drzava": "HR",
+      "izvor": "fer_hr",
+      "uvjeti": "dvoredna kvadratna HR tablica"
+    },
+    {
+      "datoteka": "hr_fer_0069.jpg",
+      "tablice": [
+        "ZD403CK"
+      ],
+      "drzava": "HR",
+      "izvor": "fer_hr",
+      "uvjeti": "standardna HR tablica, sjena"
+    },
+    {
+      "datoteka": "hr_fer_0087.jpg",
+      "tablice": [
+        "ZG9576AA"
+      ],
+      "drzava": "HR",
+      "izvor": "fer_hr",
+      "uvjeti": "standardna HR tablica, blic/kontrast"
+    },
+    {
+      "datoteka": "hr_fer_0096.jpg",
+      "tablice": [
+        "ZG2462AE"
+      ],
+      "drzava": "HR",
+      "izvor": "fer_hr",
+      "uvjeti": "kombi, tablica u sjeni"
+    },
+    {
+      "datoteka": "hr_fer_0097.jpg",
+      "tablice": [
+        "DU879BZ"
+      ],
+      "drzava": "HR",
+      "izvor": "fer_hr",
+      "uvjeti": "standardna HR tablica"
+    },
+    {
+      "datoteka": "hr_fer_0105.jpg",
+      "tablice": [
+        "CA890BC"
+      ],
+      "drzava": "I",
+      "izvor": "fer_hr",
+      "uvjeti": "talijanska tablica"
+    },
+    {
+      "datoteka": "hr_fer_0111.jpg",
+      "tablice": [
+        "032A163"
+      ],
+      "drzava": "BIH",
+      "izvor": "fer_hr",
+      "uvjeti": "BIH tablica (3 znamenke - slovo - 3 znamenke)"
+    },
+    {
+      "datoteka": "hr_fer_0115.jpg",
+      "tablice": [
+        "RI545IC"
+      ],
+      "drzava": "HR",
+      "izvor": "fer_hr",
+      "uvjeti": "standardna riječka HR tablica"
+    },
+    {
+      "datoteka": "hr_fer_0155.jpg",
+      "tablice": [
+        "M7037T"
+      ],
+      "drzava": "D",
+      "izvor": "fer_hr",
+      "uvjeti": "njemačka izvozna tablica s crvenom trakom"
+    },
+    {
+      "datoteka": "hr_fer_0224.jpg",
+      "tablice": [
+        "ZG593ZH"
+      ],
+      "drzava": "HR",
+      "izvor": "fer_hr",
+      "uvjeti": "kombi, standardna HR tablica"
+    },
+    {
+      "datoteka": "hr_fer_0303.jpg",
+      "tablice": [
+        "ZG4208I"
+      ],
+      "drzava": "HR",
+      "izvor": "fer_hr",
+      "uvjeti": "dvoredna kvadratna HR tablica"
+    },
+    {
+      "datoteka": "hr_fer_0319.jpg",
+      "tablice": [
+        "SP495AP"
+      ],
+      "drzava": "A",
+      "izvor": "fer_hr",
+      "uvjeti": "noćno / narančasto ulično osvjetljenje, kosi kut"
+    },
+    {
+      "datoteka": "hr_fer_0342.jpg",
+      "tablice": [
+        "OS001GS"
+      ],
+      "drzava": "HR",
+      "izvor": "fer_hr",
+      "uvjeti": "standardna HR tablica"
+    },
+    {
+      "datoteka": "hr_fer_0364.jpg",
+      "tablice": [
+        "ZG4040J"
+      ],
+      "drzava": "HR",
+      "izvor": "fer_hr",
+      "uvjeti": "standardna HR tablica s HR naljepnicom"
+    },
+    {
+      "datoteka": "hr_fer_0377.jpg",
+      "tablice": [
+        "ZG5687AR"
+      ],
+      "drzava": "HR",
+      "izvor": "fer_hr",
+      "uvjeti": "blago nagnuta HR tablica"
+    },
+    {
+      "datoteka": "hr_fer_0386.jpg",
+      "tablice": [
+        "036J037"
+      ],
+      "drzava": "BIH",
+      "izvor": "fer_hr",
+      "uvjeti": "kamion, mala BIH tablica"
+    },
+    {
+      "datoteka": "hr_fer_0474.jpg",
+      "tablice": [
+        "NG179AC",
+        "ZG1734AJ"
+      ],
+      "drzava": "HR",
+      "izvor": "fer_hr",
+      "uvjeti": "dva vozila u kadru (prednje + stražnje desno)"
+    },
+    {
+      "datoteka": "nl_eu_0092.jpg",
+      "tablice": [
+        "37NVK5"
+      ],
+      "drzava": "NL",
+      "izvor": "nl_eu",
+      "uvjeti": "široki kadar, mala žuta NL tablica"
+    },
+    {
+      "datoteka": "34940466.jpg",
+      "tablice": [
+        "NMM892"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34942644.jpg",
+      "tablice": [
+        "DSB973",
+        "DXL"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34942648.jpg",
+      "tablice": [
+        "OXX181"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34942653.jpg",
+      "tablice": [
+        "LIX841"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34942656.jpg",
+      "tablice": [
+        "NF498"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34942624.jpg",
+      "tablice": [
+        "961BBS"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34942698.jpg",
+      "tablice": [
+        "DGZ972"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34951343.jpg",
+      "tablice": [
+        "MNP655"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34951721.jpg",
+      "tablice": [
+        "OZL145"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34951779.jpg",
+      "tablice": [
+        "TSS114"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34951803.jpg",
+      "tablice": [
+        "ITL646"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34951884.jpg",
+      "tablice": [
+        "LPE587"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34951898.jpg",
+      "tablice": [
+        "BAY674"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34951915.jpg",
+      "tablice": [
+        "IRO292"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34951923.jpg",
+      "tablice": [
+        "EUT649"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34951934.jpg",
+      "tablice": [
+        "BXX788",
+        "SGR123"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34952012.jpg",
+      "tablice": [
+        "OXK711"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34952075.jpg",
+      "tablice": [
+        "ZRL949"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34952095.jpg",
+      "tablice": [
+        "SKE805"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34952166.jpg",
+      "tablice": [
+        "ANP3"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34952180.jpg",
+      "tablice": [
+        "NIG204"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34952202.jpg",
+      "tablice": [
+        "IMA969"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34952215.jpg",
+      "tablice": [
+        "UZT284"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34952226.jpg",
+      "tablice": [
+        "CFT546"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34952236.jpg",
+      "tablice": [
+        "ISK196"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34952653.jpg",
+      "tablice": [
+        "LRR999"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34952664.jpg",
+      "tablice": [
+        "MMO641"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34952686.jpg",
+      "tablice": [
+        "KMS3"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34952703.jpg",
+      "tablice": [
+        "TAF703"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34962259.jpg",
+      "tablice": [
+        "PK9961KB"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34962435.jpg",
+      "tablice": [
+        "51303"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34962552.jpg",
+      "tablice": [
+        "YTX9815"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34962709.jpg",
+      "tablice": [
+        "CD1005"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34962784.jpg",
+      "tablice": [
+        "6266"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34962834.jpg",
+      "tablice": [
+        "IO10552"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34962892.jpg",
+      "tablice": [
+        "IO20153"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34965434.jpg",
+      "tablice": [
+        "PB1358YB"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34967850.jpg",
+      "tablice": [
+        "T7000TT"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34968679.jpg",
+      "tablice": [
+        "CB7266HE"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34968856.jpg",
+      "tablice": [
+        "EYA1160"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34969082.jpg",
+      "tablice": [
+        "BYA8941"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34969250.jpg",
+      "tablice": [
+        "NXA1658"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34969325.jpg",
+      "tablice": [
+        "EKB8495"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34969369.jpg",
+      "tablice": [
+        "IBRAHIM"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34969582.jpg",
+      "tablice": [
+        "BMI334"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34969656.jpg",
+      "tablice": [
+        "YMT7750",
+        "AB906CZ"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34970145.jpg",
+      "tablice": [
+        "ZNT1854"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34970855.jpg",
+      "tablice": [
+        "X4444ME"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34970913.jpg",
+      "tablice": [
+        "ZAAK289"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34971519.jpg",
+      "tablice": [
+        "2GET840"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34972086.jpg",
+      "tablice": [
+        "904M653"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34972211.jpg",
+      "tablice": [
+        "HOTEL"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34972235.jpg",
+      "tablice": [
+        "LVR0II"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34972368.jpg",
+      "tablice": [
+        "LAMMR10",
+        "2FLY465"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34972379.jpg",
+      "tablice": [
+        "XZB9550"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34972402.jpg",
+      "tablice": [
+        "AZE3175"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34972477.jpg",
+      "tablice": [
+        "MOY6266"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34972557.jpg",
+      "tablice": [
+        "NXY7153"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34972607.jpg",
+      "tablice": [
+        "VELGHE1"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34972627.jpg",
+      "tablice": [
+        "YCZ767",
+        "BOK261"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34972636.jpg",
+      "tablice": [
+        "PROGIMPX"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34973148.jpg",
+      "tablice": [
+        "PB6685KE"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34973815.jpg",
+      "tablice": [
+        "IYX1093"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34974014.jpg",
+      "tablice": [
+        "2FSH109"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34975510.jpg",
+      "tablice": [
+        "EDELKJ"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34976225.jpg",
+      "tablice": [
+        "ED17",
+        "2JTB099"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34976369.jpg",
+      "tablice": [
+        "EA9999AB"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34976466.jpg",
+      "tablice": [
+        "YMK180"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34976694.jpg",
+      "tablice": [
+        "EHC8545"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34976945.jpg",
+      "tablice": [
+        "812LBB"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34977306.jpg",
+      "tablice": [
+        "665BCB"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34977463.jpg",
+      "tablice": [
+        "FZ449MJ"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34977532.jpg",
+      "tablice": [
+        "GQ500CZ",
+        "CW174VH"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34977534.jpg",
+      "tablice": [
+        "GQ566NH"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34977542.jpg",
+      "tablice": [
+        "BL551FQ",
+        "GR430EV"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34977564.jpg",
+      "tablice": [
+        "GM355WG"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34977572.jpg",
+      "tablice": [
+        "GQ089QS"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34977606.jpg",
+      "tablice": [
+        "GQ392CF"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34977636.jpg",
+      "tablice": [
+        "GS414KW"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34977730.jpg",
+      "tablice": [
+        "GW294RF",
+        "FM977AW"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34977742.jpg",
+      "tablice": [
+        "HE643NZ"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34977817.jpg",
+      "tablice": [
+        "GY300DL"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34978163.jpg",
+      "tablice": [
+        "CB2936OK"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34978183.jpg",
+      "tablice": [
+        "EL857LC"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34978238.jpg",
+      "tablice": [
+        "1148ZB69"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34978240.jpg",
+      "tablice": [
+        "FQ426YY"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34978282.jpg",
+      "tablice": [
+        "535ACQ69"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34978301.jpg",
+      "tablice": [
+        "8052ZJ42"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34978304.jpg",
+      "tablice": [
+        "9042VP13"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34978308.jpg",
+      "tablice": [
+        "GY127LG"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34978310.jpg",
+      "tablice": [
+        "1431XH26"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    },
+    {
+      "datoteka": "34978315.jpg",
+      "tablice": [
+        "792ATK67"
+      ],
+      "drzava": "EU",
+      "izvor": "dodatni_test",
+      "uvjeti": "rubni / komplicirani testni uzorak"
+    }
   ]
 }

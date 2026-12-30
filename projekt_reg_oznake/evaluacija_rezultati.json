@@ -5,34 +5,45 @@
     {
       "model": "YOLOv5s",
       "device": "cuda",
-      "ukupno_slika": 38,
-      "ukupno_gt_tablica": 39,
-      "detektirano": 38,
-      "detekcija_pct": 97.44,
-      "exact_match": 35,
-      "exact_match_pct": 89.74,
-      "exact_match_na_detektiranim_pct": 92.11,
-      "near_match_1char": 36,
-      "near_match_1char_pct": 92.31,
-      "cer_ukupno_pct": 4.69,
-      "cer_detektirani_pct": 1.86,
-      "prosjecna_ocr_pouzdanost_pct": 98.9,
-      "visak_detekcija": 1,
+      "ukupno_slika": 130,
+      "ukupno_gt_tablica": 140,
+      "detektirano": 133,
+      "detekcija_pct": 95.0,
+      "exact_match": 121,
+      "exact_match_pct": 86.43,
+      "exact_match_na_detektiranim_pct": 90.98,
+      "near_match_1char": 128,
+      "near_match_1char_pct": 91.43,
+      "cer_ukupno_pct": 6.18,
+      "cer_detektirani_pct": 2.0,
+      "prosjecna_ocr_pouzdanost_pct": 98.39,
+      "visak_detekcija": 4,
       "eu_prefiks_greske": 0,
       "latencija_ms": {
-        "yolo_prosjek": 18.2,
-        "ocr_prosjek": 17.9,
-        "ukupno_prosjek": 36.1,
-        "ukupno_medijan": 33.0,
-        "ukupno_p95": 56.5,
-        "fps_procjena": 27.7
+        "yolo_prosjek": 17.9,
+        "ocr_prosjek": 18.5,
+        "ukupno_prosjek": 36.4,
+        "ukupno_medijan": 33.1,
+        "ukupno_p95": 56.2,
+        "fps_procjena": 27.5
       },
       "najcesce_zamjene": {
         "O→0": 1,
         "U→0": 1,
         "izostavljen_rub(7)": 1,
         "R→P": 1,
-        "P→2": 1
+        "P→2": 1,
+        "I→T": 1,
+        "0→8": 1,
+        "B→R": 1,
+        "C→G": 1,
+        "visak_znakova(25)": 1,
+        "I→1": 1,
+        "6→5": 1,
+        "E→5": 1,
+        "7→5": 1,
+        "5→E": 1,
+        "edit_dist=2": 1
       },
       "greske": [
         {
@@ -84,37 +95,224 @@
           "visak_na_slici": [
             "GK224"
           ]
+        },
+        {
+          "datoteka": "34942644.jpg",
+          "ocekivano": "DXL",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 3,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": [
+            "301112"
+          ]
+        },
+        {
+          "datoteka": "34951803.jpg",
+          "ocekivano": "ITL646",
+          "ocitano": "TTL646",
+          "pouzdanost": 93.6,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "I→T"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34951915.jpg",
+          "ocekivano": "IRO292",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 6,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34962435.jpg",
+          "ocekivano": "51303",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 5,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34962784.jpg",
+          "ocekivano": "6266",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 4,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34962834.jpg",
+          "ocekivano": "IO10552",
+          "ocitano": "IO18552",
+          "pouzdanost": 99.4,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "0→8"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34969082.jpg",
+          "ocekivano": "BYA8941",
+          "ocitano": "RYA8941",
+          "pouzdanost": 89.5,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "B→R"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34969656.jpg",
+          "ocekivano": "AB906CZ",
+          "ocitano": "AB906GZ",
+          "pouzdanost": 92.4,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "C→G"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972086.jpg",
+          "ocekivano": "904M653",
+          "ocitano": "904M65325",
+          "pouzdanost": 96.2,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "visak_znakova(25)"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972235.jpg",
+          "ocekivano": "LVR0II",
+          "ocitano": "LVR0I1",
+          "pouzdanost": 90.4,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "I→1"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972368.jpg",
+          "ocekivano": "2FLY465",
+          "ocitano": "2FLY455",
+          "pouzdanost": 81.2,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "6→5"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972402.jpg",
+          "ocekivano": "AZE3175",
+          "ocitano": "AZ5315E",
+          "pouzdanost": 75.9,
+          "edit_dist": 3,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "E→5",
+            "7→5",
+            "5→E"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972557.jpg",
+          "ocekivano": "NXY7153",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 7,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": [
+            "IFAE3N2"
+          ]
+        },
+        {
+          "datoteka": "34974014.jpg",
+          "ocekivano": "2FSH109",
+          "ocitano": "02FSH149",
+          "pouzdanost": 70.5,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "edit_dist=2"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34976694.jpg",
+          "ocekivano": "EHC8545",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 7,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": [
+            "E8545HC"
+          ]
         }
       ]
     },
     {
       "model": "YOLOv8s",
       "device": "cuda",
-      "ukupno_slika": 38,
-      "ukupno_gt_tablica": 39,
-      "detektirano": 38,
-      "detekcija_pct": 97.44,
-      "exact_match": 37,
-      "exact_match_pct": 94.87,
-      "exact_match_na_detektiranim_pct": 97.37,
-      "near_match_1char": 37,
-      "near_match_1char_pct": 94.87,
-      "cer_ukupno_pct": 3.61,
-      "cer_detektirani_pct": 0.74,
-      "prosjecna_ocr_pouzdanost_pct": 98.69,
-      "visak_detekcija": 2,
+      "ukupno_slika": 130,
+      "ukupno_gt_tablica": 140,
+      "detektirano": 132,
+      "detekcija_pct": 94.29,
+      "exact_match": 123,
+      "exact_match_pct": 87.86,
+      "exact_match_na_detektiranim_pct": 93.18,
+      "near_match_1char": 127,
+      "near_match_1char_pct": 90.71,
+      "cer_ukupno_pct": 6.5,
+      "cer_detektirani_pct": 1.68,
+      "prosjecna_ocr_pouzdanost_pct": 98.46,
+      "visak_detekcija": 8,
       "eu_prefiks_greske": 0,
       "latencija_ms": {
-        "yolo_prosjek": 15.7,
-        "ocr_prosjek": 17.6,
-        "ukupno_prosjek": 33.3,
-        "ukupno_medijan": 31.0,
-        "ukupno_p95": 48.0,
-        "fps_procjena": 30.0
+        "yolo_prosjek": 18.2,
+        "ocr_prosjek": 18.0,
+        "ukupno_prosjek": 36.2,
+        "ukupno_medijan": 33.6,
+        "ukupno_p95": 49.2,
+        "fps_procjena": 27.6
       },
       "najcesce_zamjene": {
         "R→P": 1,
-        "P→2": 1
+        "P→2": 1,
+        "1→B": 1,
+        "B→5": 1,
+        "S→5": 1,
+        "I→T": 1,
+        "0→8": 1,
+        "B→R": 1,
+        "C→G": 1,
+        "visak_znakova(25)": 1,
+        "6→5": 1,
+        "5→1": 1,
+        "edit_dist=2": 1
       },
       "greske": [
         {
@@ -141,37 +339,224 @@
           "visak_na_slici": [
             "GK224FJ"
           ]
+        },
+        {
+          "datoteka": "34942644.jpg",
+          "ocekivano": "DXL",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 3,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": [
+            "30112"
+          ]
+        },
+        {
+          "datoteka": "34942624.jpg",
+          "ocekivano": "961BBS",
+          "ocitano": "96BB55",
+          "pouzdanost": 72.1,
+          "edit_dist": 3,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "1→B",
+            "B→5",
+            "S→5"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34951803.jpg",
+          "ocekivano": "ITL646",
+          "ocitano": "TTL646",
+          "pouzdanost": 96.2,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "I→T"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34951915.jpg",
+          "ocekivano": "IRO292",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 6,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34962435.jpg",
+          "ocekivano": "51303",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 5,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34962784.jpg",
+          "ocekivano": "6266",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 4,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34962834.jpg",
+          "ocekivano": "IO10552",
+          "ocitano": "IO18552",
+          "pouzdanost": 93.3,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "0→8"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34969082.jpg",
+          "ocekivano": "BYA8941",
+          "ocitano": "RYA8941",
+          "pouzdanost": 92.5,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "B→R"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34969656.jpg",
+          "ocekivano": "AB906CZ",
+          "ocitano": "AB906GZ",
+          "pouzdanost": 92.4,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "C→G"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972086.jpg",
+          "ocekivano": "904M653",
+          "ocitano": "904M65325",
+          "pouzdanost": 96.2,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "visak_znakova(25)"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972235.jpg",
+          "ocekivano": "LVR0II",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 6,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34972368.jpg",
+          "ocekivano": "2FLY465",
+          "ocitano": "2FLY451",
+          "pouzdanost": 82.0,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "6→5",
+            "5→1"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972402.jpg",
+          "ocekivano": "AZE3175",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 7,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": [
+            "AZ537EE"
+          ]
+        },
+        {
+          "datoteka": "34974014.jpg",
+          "ocekivano": "2FSH109",
+          "ocitano": "32FSH149",
+          "pouzdanost": 74.8,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "edit_dist=2"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34976694.jpg",
+          "ocekivano": "EHC8545",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 7,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": [
+            "E8545HC"
+          ]
         }
       ]
     },
     {
       "model": "YOLO11s",
       "device": "cuda",
-      "ukupno_slika": 38,
-      "ukupno_gt_tablica": 39,
-      "detektirano": 38,
-      "detekcija_pct": 97.44,
-      "exact_match": 37,
-      "exact_match_pct": 94.87,
-      "exact_match_na_detektiranim_pct": 97.37,
-      "near_match_1char": 37,
-      "near_match_1char_pct": 94.87,
-      "cer_ukupno_pct": 3.61,
-      "cer_detektirani_pct": 0.74,
-      "prosjecna_ocr_pouzdanost_pct": 98.68,
-      "visak_detekcija": 2,
+      "ukupno_slika": 130,
+      "ukupno_gt_tablica": 140,
+      "detektirano": 136,
+      "detekcija_pct": 97.14,
+      "exact_match": 123,
+      "exact_match_pct": 87.86,
+      "exact_match_na_detektiranim_pct": 90.44,
+      "near_match_1char": 130,
+      "near_match_1char_pct": 92.86,
+      "cer_ukupno_pct": 5.01,
+      "cer_detektirani_pct": 2.19,
+      "prosjecna_ocr_pouzdanost_pct": 98.1,
+      "visak_detekcija": 5,
       "eu_prefiks_greske": 0,
       "latencija_ms": {
-        "yolo_prosjek": 19.1,
-        "ocr_prosjek": 17.7,
-        "ukupno_prosjek": 36.9,
-        "ukupno_medijan": 34.6,
-        "ukupno_p95": 52.3,
-        "fps_procjena": 27.1
+        "yolo_prosjek": 20.0,
+        "ocr_prosjek": 18.3,
+        "ukupno_prosjek": 38.3,
+        "ukupno_medijan": 35.3,
+        "ukupno_p95": 53.1,
+        "fps_procjena": 26.1
       },
       "najcesce_zamjene": {
         "R→P": 1,
-        "P→2": 1
+        "P→2": 1,
+        "edit_dist=2": 2,
+        "S→5": 3,
+        "I→T": 1,
+        "visak_znakova(3)": 1,
+        "visak_znakova(4)": 1,
+        "0→8": 1,
+        "visak_znakova(25)": 1,
+        "I→1": 1,
+        "2→1": 1,
+        "6→5": 1,
+        "5→1": 1,
+        "5→E": 1
       },
       "greske": [
         {
@@ -198,37 +583,233 @@
           "visak_na_slici": [
             "GK224"
           ]
+        },
+        {
+          "datoteka": "34942644.jpg",
+          "ocekivano": "DXL",
+          "ocitano": "L0XL",
+          "pouzdanost": 72.4,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "edit_dist=2"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34942624.jpg",
+          "ocekivano": "961BBS",
+          "ocitano": "961BB5",
+          "pouzdanost": 86.4,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "S→5"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34951779.jpg",
+          "ocekivano": "TSS114",
+          "ocitano": "T55114",
+          "pouzdanost": 89.3,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "S→5",
+            "S→5"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34951803.jpg",
+          "ocekivano": "ITL646",
+          "ocitano": "TTL646",
+          "pouzdanost": 98.4,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "I→T"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34951915.jpg",
+          "ocekivano": "IRO292",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 6,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34962435.jpg",
+          "ocekivano": "51303",
+          "ocitano": "513033",
+          "pouzdanost": 92.9,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "visak_znakova(3)"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34962784.jpg",
+          "ocekivano": "6266",
+          "ocitano": "62664",
+          "pouzdanost": 87.9,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "visak_znakova(4)"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34962834.jpg",
+          "ocekivano": "IO10552",
+          "ocitano": "IO18552",
+          "pouzdanost": 99.7,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "0→8"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972086.jpg",
+          "ocekivano": "904M653",
+          "ocitano": "904M65325",
+          "pouzdanost": 96.2,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "visak_znakova(25)"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972235.jpg",
+          "ocekivano": "LVR0II",
+          "ocitano": "LVR0I1",
+          "pouzdanost": 85.5,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "I→1"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972368.jpg",
+          "ocekivano": "2FLY465",
+          "ocitano": "1FLY451",
+          "pouzdanost": 75.6,
+          "edit_dist": 3,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "2→1",
+            "6→5",
+            "5→1"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972402.jpg",
+          "ocekivano": "AZE3175",
+          "ocitano": "AZE317E",
+          "pouzdanost": 94.2,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "5→E"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972627.jpg",
+          "ocekivano": "YCZ767",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 6,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34974014.jpg",
+          "ocekivano": "2FSH109",
+          "ocitano": "24FSH149",
+          "pouzdanost": 74.1,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "edit_dist=2"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34976694.jpg",
+          "ocekivano": "EHC8545",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 7,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": [
+            "E8545HC"
+          ]
         }
       ]
     },
     {
       "model": "YOLO11n",
       "device": "cuda",
-      "ukupno_slika": 38,
-      "ukupno_gt_tablica": 39,
-      "detektirano": 39,
-      "detekcija_pct": 100.0,
-      "exact_match": 38,
-      "exact_match_pct": 97.44,
-      "exact_match_na_detektiranim_pct": 97.44,
-      "near_match_1char": 38,
-      "near_match_1char_pct": 97.44,
-      "cer_ukupno_pct": 0.72,
-      "cer_detektirani_pct": 0.72,
-      "prosjecna_ocr_pouzdanost_pct": 98.53,
-      "visak_detekcija": 2,
+      "ukupno_slika": 130,
+      "ukupno_gt_tablica": 140,
+      "detektirano": 136,
+      "detekcija_pct": 97.14,
+      "exact_match": 125,
+      "exact_match_pct": 89.29,
+      "exact_match_na_detektiranim_pct": 91.91,
+      "near_match_1char": 129,
+      "near_match_1char_pct": 92.14,
+      "cer_ukupno_pct": 4.37,
+      "cer_detektirani_pct": 2.07,
+      "prosjecna_ocr_pouzdanost_pct": 97.58,
+      "visak_detekcija": 4,
       "eu_prefiks_greske": 0,
       "latencija_ms": {
-        "yolo_prosjek": 18.5,
-        "ocr_prosjek": 19.2,
-        "ukupno_prosjek": 37.7,
-        "ukupno_medijan": 34.6,
-        "ukupno_p95": 57.2,
-        "fps_procjena": 26.5
+        "yolo_prosjek": 19.7,
+        "ocr_prosjek": 18.6,
+        "ukupno_prosjek": 38.3,
+        "ukupno_medijan": 35.8,
+        "ukupno_p95": 54.4,
+        "fps_procjena": 26.1
       },
       "najcesce_zamjene": {
         "R→P": 1,
-        "P→2": 1
+        "P→2": 1,
+        "edit_dist=2": 1,
+        "1→B": 1,
+        "B→5": 1,
+        "S→5": 3,
+        "I→T": 1,
+        "izostavljen_rub(I)": 1,
+        "visak_znakova(3)": 1,
+        "visak_znakova(25)": 1,
+        "6→5": 1,
+        "E→5": 1,
+        "5→E": 1,
+        "F→1": 1,
+        "S→F": 1,
+        "H→S": 1,
+        "1→H": 1,
+        "0→1": 1,
+        "9→0": 1
       },
       "greske": [
         {
@@ -243,6 +824,175 @@
             "P→2"
           ],
           "uvjeti": "privremena crnogorska tablica s dvorednim RP/22"
+        },
+        {
+          "datoteka": "34942644.jpg",
+          "ocekivano": "DXL",
+          "ocitano": "L7XL",
+          "pouzdanost": 60.2,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "edit_dist=2"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34942656.jpg",
+          "ocekivano": "NF498",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 5,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34942624.jpg",
+          "ocekivano": "961BBS",
+          "ocitano": "96BB55",
+          "pouzdanost": 77.9,
+          "edit_dist": 3,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "1→B",
+            "B→5",
+            "S→5"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34942698.jpg",
+          "ocekivano": "DGZ972",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 6,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34951779.jpg",
+          "ocekivano": "TSS114",
+          "ocitano": "T55114",
+          "pouzdanost": 94.9,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "S→5",
+            "S→5"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34951803.jpg",
+          "ocekivano": "ITL646",
+          "ocitano": "TTL646",
+          "pouzdanost": 97.1,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "I→T"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34951915.jpg",
+          "ocekivano": "IRO292",
+          "ocitano": "RO292",
+          "pouzdanost": 74.4,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "izostavljen_rub(I)"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34962435.jpg",
+          "ocekivano": "51303",
+          "ocitano": "513033",
+          "pouzdanost": 87.7,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "visak_znakova(3)"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34962784.jpg",
+          "ocekivano": "6266",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 4,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34972086.jpg",
+          "ocekivano": "904M653",
+          "ocitano": "904M65325",
+          "pouzdanost": 95.6,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "visak_znakova(25)"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972368.jpg",
+          "ocekivano": "2FLY465",
+          "ocitano": "2FLY455",
+          "pouzdanost": 85.7,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "6→5"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972402.jpg",
+          "ocekivano": "AZE3175",
+          "ocitano": "AZ5317E",
+          "pouzdanost": 71.8,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "E→5",
+            "5→E"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34974014.jpg",
+          "ocekivano": "2FSH109",
+          "ocitano": "21FSH10",
+          "pouzdanost": 66.3,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "F→1",
+            "S→F",
+            "H→S",
+            "1→H",
+            "0→1",
+            "9→0"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34976694.jpg",
+          "ocekivano": "EHC8545",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 7,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
         }
       ]
     }
@@ -251,34 +1001,45 @@
     {
       "model": "YOLOv5s",
       "device": "cpu",
-      "ukupno_slika": 38,
-      "ukupno_gt_tablica": 39,
-      "detektirano": 38,
-      "detekcija_pct": 97.44,
-      "exact_match": 35,
-      "exact_match_pct": 89.74,
-      "exact_match_na_detektiranim_pct": 92.11,
-      "near_match_1char": 36,
-      "near_match_1char_pct": 92.31,
-      "cer_ukupno_pct": 4.69,
-      "cer_detektirani_pct": 1.86,
-      "prosjecna_ocr_pouzdanost_pct": 98.9,
-      "visak_detekcija": 1,
+      "ukupno_slika": 130,
+      "ukupno_gt_tablica": 140,
+      "detektirano": 133,
+      "detekcija_pct": 95.0,
+      "exact_match": 121,
+      "exact_match_pct": 86.43,
+      "exact_match_na_detektiranim_pct": 90.98,
+      "near_match_1char": 128,
+      "near_match_1char_pct": 91.43,
+      "cer_ukupno_pct": 6.18,
+      "cer_detektirani_pct": 2.0,
+      "prosjecna_ocr_pouzdanost_pct": 98.39,
+      "visak_detekcija": 4,
       "eu_prefiks_greske": 0,
       "latencija_ms": {
-        "yolo_prosjek": 85.3,
-        "ocr_prosjek": 18.5,
-        "ukupno_prosjek": 103.8,
-        "ukupno_medijan": 100.8,
-        "ukupno_p95": 132.4,
-        "fps_procjena": 9.6
+        "yolo_prosjek": 94.0,
+        "ocr_prosjek": 18.9,
+        "ukupno_prosjek": 112.9,
+        "ukupno_medijan": 105.8,
+        "ukupno_p95": 147.5,
+        "fps_procjena": 8.9
       },
       "najcesce_zamjene": {
         "O→0": 1,
         "U→0": 1,
         "izostavljen_rub(7)": 1,
         "R→P": 1,
-        "P→2": 1
+        "P→2": 1,
+        "I→T": 1,
+        "0→8": 1,
+        "B→R": 1,
+        "C→G": 1,
+        "visak_znakova(25)": 1,
+        "I→1": 1,
+        "6→5": 1,
+        "E→5": 1,
+        "7→5": 1,
+        "5→E": 1,
+        "edit_dist=2": 1
       },
       "greske": [
         {
@@ -330,37 +1091,230 @@
           "visak_na_slici": [
             "GK224"
           ]
+        },
+        {
+          "datoteka": "34942644.jpg",
+          "ocekivano": "DXL",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 3,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": [
+            "301112"
+          ]
+        },
+        {
+          "datoteka": "34951803.jpg",
+          "ocekivano": "ITL646",
+          "ocitano": "TTL646",
+          "pouzdanost": 93.6,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "I→T"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34951915.jpg",
+          "ocekivano": "IRO292",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 6,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34962435.jpg",
+          "ocekivano": "51303",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 5,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34962784.jpg",
+          "ocekivano": "6266",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 4,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34962834.jpg",
+          "ocekivano": "IO10552",
+          "ocitano": "IO18552",
+          "pouzdanost": 99.4,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "0→8"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34969082.jpg",
+          "ocekivano": "BYA8941",
+          "ocitano": "RYA8941",
+          "pouzdanost": 89.5,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "B→R"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34969656.jpg",
+          "ocekivano": "AB906CZ",
+          "ocitano": "AB906GZ",
+          "pouzdanost": 92.4,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "C→G"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972086.jpg",
+          "ocekivano": "904M653",
+          "ocitano": "904M65325",
+          "pouzdanost": 96.2,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "visak_znakova(25)"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972235.jpg",
+          "ocekivano": "LVR0II",
+          "ocitano": "LVR0I1",
+          "pouzdanost": 90.4,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "I→1"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972368.jpg",
+          "ocekivano": "2FLY465",
+          "ocitano": "2FLY455",
+          "pouzdanost": 81.2,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "6→5"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972402.jpg",
+          "ocekivano": "AZE3175",
+          "ocitano": "AZ5315E",
+          "pouzdanost": 75.9,
+          "edit_dist": 3,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "E→5",
+            "7→5",
+            "5→E"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972557.jpg",
+          "ocekivano": "NXY7153",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 7,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": [
+            "IFAE3N2"
+          ]
+        },
+        {
+          "datoteka": "34974014.jpg",
+          "ocekivano": "2FSH109",
+          "ocitano": "02FSH149",
+          "pouzdanost": 70.5,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "edit_dist=2"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34976694.jpg",
+          "ocekivano": "EHC8545",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 7,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": [
+            "E8545HC"
+          ]
         }
       ]
     },
     {
       "model": "YOLO11n",
       "device": "cpu",
-      "ukupno_slika": 38,
-      "ukupno_gt_tablica": 39,
-      "detektirano": 39,
-      "detekcija_pct": 100.0,
-      "exact_match": 38,
-      "exact_match_pct": 97.44,
-      "exact_match_na_detektiranim_pct": 97.44,
-      "near_match_1char": 38,
-      "near_match_1char_pct": 97.44,
-      "cer_ukupno_pct": 0.72,
-      "cer_detektirani_pct": 0.72,
-      "prosjecna_ocr_pouzdanost_pct": 98.53,
-      "visak_detekcija": 2,
+      "ukupno_slika": 130,
+      "ukupno_gt_tablica": 140,
+      "detektirano": 136,
+      "detekcija_pct": 97.14,
+      "exact_match": 125,
+      "exact_match_pct": 89.29,
+      "exact_match_na_detektiranim_pct": 91.91,
+      "near_match_1char": 129,
+      "near_match_1char_pct": 92.14,
+      "cer_ukupno_pct": 4.37,
+      "cer_detektirani_pct": 2.07,
+      "prosjecna_ocr_pouzdanost_pct": 97.58,
+      "visak_detekcija": 4,
       "eu_prefiks_greske": 0,
       "latencija_ms": {
-        "yolo_prosjek": 43.9,
-        "ocr_prosjek": 19.5,
-        "ukupno_prosjek": 63.4,
-        "ukupno_medijan": 57.6,
-        "ukupno_p95": 90.7,
-        "fps_procjena": 15.8
+        "yolo_prosjek": 45.6,
+        "ocr_prosjek": 17.9,
+        "ukupno_prosjek": 63.6,
+        "ukupno_medijan": 58.9,
+        "ukupno_p95": 85.3,
+        "fps_procjena": 15.7
       },
       "najcesce_zamjene": {
         "R→P": 1,
-        "P→2": 1
+        "P→2": 1,
+        "edit_dist=2": 1,
+        "1→B": 1,
+        "B→5": 1,
+        "S→5": 3,
+        "I→T": 1,
+        "izostavljen_rub(I)": 1,
+        "visak_znakova(3)": 1,
+        "visak_znakova(25)": 1,
+        "6→5": 1,
+        "E→5": 1,
+        "5→E": 1,
+        "F→1": 1,
+        "S→F": 1,
+        "H→S": 1,
+        "1→H": 1,
+        "0→1": 1,
+        "9→0": 1
       },
       "greske": [
         {
@@ -375,6 +1329,175 @@
             "P→2"
           ],
           "uvjeti": "privremena crnogorska tablica s dvorednim RP/22"
+        },
+        {
+          "datoteka": "34942644.jpg",
+          "ocekivano": "DXL",
+          "ocitano": "L7XL",
+          "pouzdanost": 60.2,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "edit_dist=2"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34942656.jpg",
+          "ocekivano": "NF498",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 5,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34942624.jpg",
+          "ocekivano": "961BBS",
+          "ocitano": "96BB55",
+          "pouzdanost": 77.9,
+          "edit_dist": 3,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "1→B",
+            "B→5",
+            "S→5"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34942698.jpg",
+          "ocekivano": "DGZ972",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 6,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34951779.jpg",
+          "ocekivano": "TSS114",
+          "ocitano": "T55114",
+          "pouzdanost": 94.9,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "S→5",
+            "S→5"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34951803.jpg",
+          "ocekivano": "ITL646",
+          "ocitano": "TTL646",
+          "pouzdanost": 97.1,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "I→T"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34951915.jpg",
+          "ocekivano": "IRO292",
+          "ocitano": "RO292",
+          "pouzdanost": 74.4,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "izostavljen_rub(I)"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34962435.jpg",
+          "ocekivano": "51303",
+          "ocitano": "513033",
+          "pouzdanost": 87.7,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "visak_znakova(3)"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34962784.jpg",
+          "ocekivano": "6266",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 4,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
+        },
+        {
+          "datoteka": "34972086.jpg",
+          "ocekivano": "904M653",
+          "ocitano": "904M65325",
+          "pouzdanost": 95.6,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "visak_znakova(25)"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972368.jpg",
+          "ocekivano": "2FLY465",
+          "ocitano": "2FLY455",
+          "pouzdanost": 85.7,
+          "edit_dist": 1,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "6→5"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34972402.jpg",
+          "ocekivano": "AZE3175",
+          "ocitano": "AZ5317E",
+          "pouzdanost": 71.8,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "E→5",
+            "5→E"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34974014.jpg",
+          "ocekivano": "2FSH109",
+          "ocitano": "21FSH10",
+          "pouzdanost": 66.3,
+          "edit_dist": 2,
+          "tip": "ocr_ili_izrez_greska",
+          "razlike": [
+            "F→1",
+            "S→F",
+            "H→S",
+            "1→H",
+            "0→1",
+            "9→0"
+          ],
+          "uvjeti": "rubni / komplicirani testni uzorak"
+        },
+        {
+          "datoteka": "34976694.jpg",
+          "ocekivano": "EHC8545",
+          "ocitano": null,
+          "pouzdanost": 0.0,
+          "edit_dist": 7,
+          "tip": "propustena_detekcija",
+          "uvjeti": "rubni / komplicirani testni uzorak",
+          "visak_na_slici": []
         }
       ]
     }

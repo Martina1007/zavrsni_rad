@@ -13,7 +13,7 @@ if exist "%ADB%" (
 )
 
 echo.
-echo Pokrecem ANPR (YOLOv5s + OCR) posluzitelj na portu 8000...
+echo Pokrecem ANPR (YOLO11n + OCR) posluzitelj na portu 8000...
 echo Ostavi ovaj prozor otvoren dok koristis automatsko prepoznavanje tablica.
 echo.
 ".venv\Scripts\python.exe" anpr_server.py

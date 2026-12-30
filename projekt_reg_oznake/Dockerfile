@@ -18,9 +18,9 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch torchvision \
     && pip install --no-cache-dir -r requirements.txt
 
-# Kopiranje poslužitelja i finalnog istreniranog YOLOv5s modela
+# Kopiranje poslužitelja i finalnog produkcijskog YOLO11n modela (5.25 MB)
 COPY anpr_server.py .
-COPY runs/detect/rezultati/yolov5s/weights/best.pt runs/detect/rezultati/yolov5s/weights/best.pt
+COPY runs/detect/rezultati/yolo11n/weights/best.pt runs/detect/rezultati/yolo11n/weights/best.pt
 
 EXPOSE 8000
 
