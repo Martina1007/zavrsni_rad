@@ -11,7 +11,7 @@
         </div>
         <div class="q-mt-xs">
           <div class="tablica-oznaka">
-            <span class="tablica-oznaka__eu">HR</span>
+            <span class="tablica-oznaka__eu">{{ karta.drzava || 'HR' }}</span>
             <span class="tablica-oznaka__tekst">{{ karta.registracija }}</span>
           </div>
         </div>
@@ -76,7 +76,7 @@
 
       <q-card-actions align="right" class="q-pa-sm">
         <q-btn
-          v-if="aktivna"
+          v-if="aktivna && mozeProduziti"
           flat
           color="positive"
           icon="more_time"
@@ -125,6 +125,7 @@ const emit = defineEmits(['produzeno'])
 
 const produzujem = ref(false)
 const aktivna = computed(() => jeKartaAktivna(props.karta))
+const mozeProduziti = computed(() => Number(props.karta?.broj_sati || 0) < 24)
 
 async function produzi() {
   produzujem.value = true

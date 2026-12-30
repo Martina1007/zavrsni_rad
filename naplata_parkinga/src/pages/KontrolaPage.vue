@@ -1,9 +1,27 @@
 <template>
   <q-page padding>
     <div class="sadrzaj-stranice q-gutter-y-md">
-      <!-- Kartica za kameru i unos registarske oznake -->
+      <!-- Kartica za zonu kontrole, kameru i unos registarske oznake -->
       <q-card class="kartica-mob q-pa-md">
         <div class="text-h6 text-weight-bold q-mb-sm">{{ $t('kontrola.naslov') }}</div>
+
+        <!-- Odabir aktivne zone kontrole (pamti se u postavkama) -->
+        <q-select
+          v-model="postavke.aktivnaZonaKontroleId"
+          :options="opcijeZona"
+          option-value="value"
+          option-label="label"
+          emit-value
+          map-options
+          outlined
+          dense
+          :label="$t('kontrola.zonaKontrole')"
+          :hint="$t('kontrola.zonaKontroleUputa')"
+          class="q-mb-md"
+          @update:model-value="rezultat = null"
+        >
+          <template #prepend><q-icon name="map" color="primary" /></template>
+        </q-select>
 
         <!-- Pregled fotografije s kamere (običan <img> radi podrške za Android file URI) -->
         <div v-if="foto" class="q-mb-sm relative-position">
@@ -57,7 +75,7 @@
           <div class="text-caption text-weight-medium">{{ $t('kontrola.anprUcitavanje') }}</div>
         </q-banner>
 
-        <!-- Obavijest o radu bez interneta (lokalna pohrana i naknadno slanje) -->
+        <!-- Obavijest o radu bez interneta (lokalna pohrana i retroaktivno slanje) -->
         <q-banner v-if="!online" dense rounded class="bg-amber-1 text-dark q-mb-md">
           <template #avatar>
             <q-icon name="cloud_off" color="warning" />
@@ -74,7 +92,7 @@
             outlined
             maxlength="20"
             input-class="text-uppercase text-weight-bold text-h6"
-            class="q-mb-md"
+            class="q-mb-sm"
             :loading="ocitavamTablicu"
             :rules="[
               (v) => !!v?.trim() || $t('greske.obavezno'),
@@ -87,6 +105,22 @@
               <q-icon name="close" class="cursor-pointer" @click="ocistiSve" />
             </template>
           </q-input>
+
+          <!-- Prikaz ANPR telemetrije kad je tablica automatski očitana -->
+          <div v-if="anprOcitano" class="row items-center q-gutter-xs q-mb-md">
+            <q-chip dense color="blue-1" text-color="primary" icon="smart_toy">
+              {{
+                $t('kontrola.anprOcitanoTekst', {
+                  reg: anprOcitano,
+                  postotak: Math.round((anprPouzdanost ?? 0) * 100),
+                })
+              }}
+            </q-chip>
+            <q-chip v-if="jeRucnoIspravljeno" dense color="amber-2" text-color="dark" icon="edit">
+              {{ $t('kontrola.anprIspravljeno') }}
+            </q-chip>
+          </div>
+          <div v-else class="q-mb-sm" />
 
           <!-- Kad nema interneta: GPS i napomena su dostupni odmah za lokalno spremanje -->
           <div v-if="!online" class="q-gutter-y-sm q-mb-md">
@@ -153,38 +187,51 @@
       <!-- Kontrole spremljene na uređaj koje čekaju povratak interneta -->
       <RedZaSlanje />
 
-      <!-- Rezultat provjere naplate -->
+      <!-- Rezultat provjere naplate (3 statusa: placeno, kriva_zona, nije_placeno) -->
       <q-card
         v-if="rezultat"
         class="kartica-mob overflow-hidden"
-        :style="{ borderTop: '6px solid ' + (rezultat.placeno ? '#1b873f' : '#c62828') }"
+        :style="{ borderTop: '6px solid ' + bojaStatusa }"
       >
-        <q-card-section
-          :class="rezultat.placeno ? 'bg-positive text-white' : 'bg-negative text-white'"
-        >
+        <q-card-section :class="klasaZaglavljaStatusa">
           <div class="row items-center no-wrap">
-            <q-icon
-              :name="rezultat.placeno ? 'check_circle' : 'cancel'"
-              size="40px"
-              class="q-mr-md"
-            />
+            <q-icon :name="ikonaStatusa" size="40px" class="q-mr-md" />
             <div>
-              <div class="text-h6 text-weight-bold">
-                {{ rezultat.placeno ? $t('kontrola.placeno') : $t('kontrola.nijePlaceno') }}
-              </div>
+              <div class="text-h6 text-weight-bold">{{ naslovStatusa }}</div>
               <div class="text-subtitle2">{{ registracija }}</div>
             </div>
           </div>
         </q-card-section>
 
-        <q-card-section v-if="rezultat.placeno" class="q-gutter-y-xs">
+        <!-- Detalji aktivne karte (za placeno i kriva_zona) -->
+        <q-card-section v-if="rezultat.karta_id" class="q-gutter-y-xs">
+          <q-banner
+            v-if="statusRezultata === 'kriva_zona'"
+            dense
+            rounded
+            class="bg-amber-1 text-dark q-mb-sm"
+          >
+            <template #avatar><q-icon name="warning" color="warning" /></template>
+            <div class="text-caption text-weight-medium">
+              {{
+                $t('kontrola.krivaZonaOpis', {
+                  placenaZona: rezultat.zona_naziv || '',
+                  trazenaZona: rezultat.trazena_zona_naziv || '',
+                })
+              }}
+            </div>
+          </q-banner>
+
           <div class="row justify-between">
             <span class="text-grey-7">{{ $t('karte.zona') }}</span>
             <span class="text-weight-bold">{{ rezultat.zona_naziv }}</span>
           </div>
           <div class="row justify-between">
             <span class="text-grey-7">{{ $t('karte.vrijediDo') }}</span>
-            <span class="text-weight-bold text-positive">
+            <span
+              class="text-weight-bold"
+              :class="statusRezultata === 'placeno' ? 'text-positive' : 'text-warning'"
+            >
               {{ formatDatumVrijeme(rezultat.vrijeme_isteka) }}
             </span>
           </div>
@@ -203,6 +250,26 @@
         <q-card-section v-else>
           <p class="q-mb-none text-negative">{{ $t('kontrola.nemaVazeceKarte') }}</p>
         </q-card-section>
+
+        <!-- Opcija izdavanja Dnevne parkirne karte (DPK) kod prekršaja -->
+        <template v-if="statusRezultata !== 'placeno'">
+          <q-separator />
+          <q-card-section class="q-py-sm">
+            <q-item tag="label" dense class="q-px-none">
+              <q-item-section>
+                <q-item-label class="text-weight-bold text-negative">
+                  {{ $t('kontrola.izdajDpk') }}
+                </q-item-label>
+                <q-item-label caption>
+                  {{ $t('kontrola.dpkIznos', { iznos: formatEuro(iznosDpk) }) }}
+                </q-item-label>
+              </q-item-section>
+              <q-item-section side>
+                <q-toggle v-model="izdajDpk" color="negative" />
+              </q-item-section>
+            </q-item>
+          </q-card-section>
+        </template>
 
         <q-separator />
 
@@ -271,7 +338,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import { Capacitor } from '@capacitor/core'
@@ -286,20 +353,26 @@ import {
 } from '@/services/anpr'
 import { provjeriRegistraciju, spremiFotoKontrole, spremiKontrolu } from '@/services/kontrola'
 import { dodajURed } from '@/services/red'
-import { kartaUrl, porukaGreskeBaze } from '@/services/parking'
+import { dohvatiZone, dohvatiCacheZona, kartaUrl, porukaGreskeBaze } from '@/services/parking'
 import { postavke } from '@/services/postavke'
 import { online } from '@/services/mreza'
-import { formatDatumVrijeme, formatTrajanjeMinuta } from '@/utils/format'
+import { formatEuro, formatDatumVrijeme, formatTrajanjeMinuta } from '@/utils/format'
 import RedZaSlanje from '@/components/RedZaSlanje.vue'
 
 const $q = useQuasar()
 const { t } = useI18n()
 
+const zone = ref([])
 const foto = ref(null)
 const registracija = ref('')
 const rezultat = ref(null)
 const napomena = ref('')
 const lokacija = ref(null)
+
+// ANPR telemetrija i DPK
+const anprOcitano = ref(null)
+const anprPouzdanost = ref(null)
+const izdajDpk = ref(false)
 
 const trazimLokaciju = ref(false)
 const ocitavamTablicu = ref(false)
@@ -307,6 +380,76 @@ const provjeravam = ref(false)
 const spremam = ref(false)
 
 const OPCIJE_SLIKE = { quality: 70, webUseInput: true }
+
+const opcijeZona = computed(() => [
+  { label: t('kontrola.sveZone'), value: null },
+  ...zone.value.map((z) => ({
+    label: `${z.sifra} – ${z.naziv}`,
+    value: z.id,
+  })),
+])
+
+const aktivnaZona = computed(
+  () => zone.value.find((z) => z.id === postavke.aktivnaZonaKontroleId) || null,
+)
+
+const jeRucnoIspravljeno = computed(() => {
+  if (!anprOcitano.value) return false
+  return (
+    normalizirajRegistraciju(anprOcitano.value) !== normalizirajRegistraciju(registracija.value)
+  )
+})
+
+const statusRezultata = computed(() => {
+  if (!rezultat.value) return null
+  if (rezultat.value.status_naplate) return rezultat.value.status_naplate
+  return rezultat.value.placeno ? 'placeno' : 'nije_placeno'
+})
+
+const bojaStatusa = computed(() => {
+  if (statusRezultata.value === 'placeno') return '#1b873f'
+  if (statusRezultata.value === 'kriva_zona') return '#ef6c00'
+  return '#c62828'
+})
+
+const klasaZaglavljaStatusa = computed(() => {
+  if (statusRezultata.value === 'placeno') return 'bg-positive text-white'
+  if (statusRezultata.value === 'kriva_zona') return 'bg-warning text-dark'
+  return 'bg-negative text-white'
+})
+
+const ikonaStatusa = computed(() => {
+  if (statusRezultata.value === 'placeno') return 'check_circle'
+  if (statusRezultata.value === 'kriva_zona') return 'warning'
+  return 'cancel'
+})
+
+const naslovStatusa = computed(() => {
+  if (statusRezultata.value === 'placeno') return t('kontrola.placeno')
+  if (statusRezultata.value === 'kriva_zona') return t('kontrola.krivaZona')
+  return t('kontrola.nijePlaceno')
+})
+
+const iznosDpk = computed(() => {
+  if (rezultat.value?.trazena_zona_dpk != null) return Number(rezultat.value.trazena_zona_dpk)
+  if (aktivnaZona.value?.cijena_dpk != null) return Number(aktivnaZona.value.cijena_dpk)
+  return 15.0
+})
+
+async function ucitajZone() {
+  try {
+    zone.value = online.value ? await dohvatiZone(true) : dohvatiCacheZona()
+  } catch {
+    zone.value = dohvatiCacheZona()
+  }
+  // Ako je spremljena zona uklonjena ili deaktivirana, resetiraj na "Sve zone"
+  if (
+    postavke.aktivnaZonaKontroleId != null &&
+    !zone.value.some((z) => z.id === postavke.aktivnaZonaKontroleId)
+  ) {
+    postavke.aktivnaZonaKontroleId = null
+  }
+}
 
 function oslobodiFoto() {
   if (foto.value?.startsWith('blob:')) {
@@ -326,12 +469,14 @@ function mozePrikazatiSliku(url) {
 
 async function postaviSliku(slika) {
   oslobodiFoto()
+  anprOcitano.value = null
+  anprPouzdanost.value = null
+  izdajDpk.value = false
+
   const izvor = slika.webPath || (slika.uri ? Capacitor.convertFileSrc(slika.uri) : null)
   const jeHeic = /\.heic$|\.heif$/i.test(slika.uri || '')
   const jpegThumbnail = slika.thumbnail ? `data:image/jpeg;base64,${slika.thumbnail}` : null
 
-  // Samsung galerija često sprema fotografije u HEIC formatu koji WebView <img> ne podržava;
-  // tada koristimo JPEG koji je Capacitor Camera već dekodirao u slika.thumbnail
   if (jeHeic && jpegThumbnail) {
     foto.value = jpegThumbnail
   } else if (izvor) {
@@ -359,17 +504,19 @@ async function postaviSliku(slika) {
   rezultat.value = null
 
   // Automatsko prepoznavanje tablice putem YOLOv5s + fast-plate-ocr ANPR servisa
-  // (samo popunjava polje; kontrolor zatim pregleda oznaku i klikne "Provjeri naplatu")
   if (jeAnprAktivan) {
     ocitavamTablicu.value = true
     try {
       const anpr = await prepoznajRegistraciju(foto.value)
       if (anpr.registracija) {
-        registracija.value = urediUnosRegistracije(anpr.registracija)
+        const procitano = urediUnosRegistracije(anpr.registracija)
+        registracija.value = procitano
+        anprOcitano.value = procitano
+        anprPouzdanost.value = anpr.pouzdanost ?? null
         const postotak = Math.round((anpr.pouzdanost ?? 0) * 100)
         $q.notify({
           type: 'positive',
-          message: t('kontrola.anprPrepoznato', { reg: registracija.value, postotak }),
+          message: t('kontrola.anprPrepoznato', { reg: procitano, postotak }),
           timeout: 2500,
         })
       } else {
@@ -414,13 +561,18 @@ async function dohvatiLokaciju() {
 }
 
 onMounted(() => {
+  ucitajZone()
   if (postavke.autoLokacija) dohvatiLokaciju()
 })
 
 async function provjeri() {
   provjeravam.value = true
+  izdajDpk.value = false
   try {
-    rezultat.value = await provjeriRegistraciju(registracija.value)
+    rezultat.value = await provjeriRegistraciju(
+      registracija.value,
+      postavke.aktivnaZonaKontroleId ?? null,
+    )
   } catch (err) {
     $q.notify({ type: 'negative', message: porukaGreskeBaze(err, t) })
   } finally {
@@ -433,13 +585,15 @@ async function spremiOffline() {
   try {
     await dodajURed(
       {
+        zonaId: postavke.aktivnaZonaKontroleId ?? null,
         registracijaUnos: registracija.value,
-        statusNaplate: rezultat.value
-          ? rezultat.value.placeno
-            ? 'placeno'
-            : 'nije_placeno'
-          : null,
+        statusNaplate: statusRezultata.value,
         kartaId: rezultat.value?.karta_id ?? null,
+        anprOcitano: anprOcitano.value,
+        anprPouzdanost: anprPouzdanost.value,
+        rucnoIspravljeno: jeRucnoIspravljeno.value,
+        dpkIzdana: statusRezultata.value !== 'placeno' && izdajDpk.value,
+        dpkIznos: statusRezultata.value !== 'placeno' && izdajDpk.value ? iznosDpk.value : null,
         lat: lokacija.value?.lat ?? null,
         lng: lokacija.value?.lng ?? null,
         napomena: napomena.value,
@@ -463,12 +617,20 @@ async function spremiZapisnik() {
   }
 
   spremam.value = true
+  const status = statusRezultata.value
+  const dpk = status !== 'placeno' && izdajDpk.value
   try {
     const putanjaFoto = foto.value ? await spremiFotoKontrole(foto.value) : null
     await spremiKontrolu({
+      zonaId: postavke.aktivnaZonaKontroleId ?? null,
       registracijaUnos: registracija.value,
-      statusNaplate: rezultat.value.placeno ? 'placeno' : 'nije_placeno',
+      statusNaplate: status,
       kartaId: rezultat.value.karta_id ?? null,
+      anprOcitano: anprOcitano.value,
+      anprPouzdanost: anprPouzdanost.value,
+      rucnoIspravljeno: jeRucnoIspravljeno.value,
+      dpkIzdana: dpk,
+      dpkIznos: dpk ? iznosDpk.value : null,
       foto: putanjaFoto,
       lat: lokacija.value?.lat ?? null,
       lng: lokacija.value?.lng ?? null,
@@ -477,7 +639,6 @@ async function spremiZapisnik() {
     $q.notify({ type: 'positive', message: t('kontrola.zapisnikSpremljen') })
     ocistiSve()
   } catch (err) {
-    // Ako je veza pukla usred spremanja, zapis ne propada nego ide u lokalni red
     if (!online.value || err?.message?.includes('fetch')) {
       spremam.value = false
       await spremiOffline()
@@ -491,12 +652,15 @@ async function spremiZapisnik() {
 
 async function podijeliRezultat() {
   if (!rezultat.value) return
-  const statusTekst = rezultat.value.placeno ? t('kontrola.placeno') : t('kontrola.nijePlaceno')
   const tekst = [
     `${t('kontrola.naslov')}: ${registracija.value}`,
-    `Status: ${statusTekst}`,
-    rezultat.value.placeno
+    `Status: ${naslovStatusa.value}`,
+    aktivnaZona.value ? `${t('kontrola.zonaKontrolePrikaz')}: ${aktivnaZona.value.naziv}` : '',
+    rezultat.value.karta_id
       ? `${t('karte.zona')}: ${rezultat.value.zona_naziv} (${t('karte.vrijediDo')}: ${formatDatumVrijeme(rezultat.value.vrijeme_isteka)})`
+      : '',
+    statusRezultata.value !== 'placeno' && izdajDpk.value
+      ? `${t('kontrola.dpkOznaka')}: ${formatEuro(iznosDpk.value)}`
       : '',
     napomena.value ? `${t('kontrola.napomena')}: ${napomena.value}` : '',
     lokacija.value ? kartaUrl(lokacija.value.lat, lokacija.value.lng) : '',
@@ -516,6 +680,9 @@ function ocistiSve() {
   registracija.value = ''
   rezultat.value = null
   napomena.value = ''
+  anprOcitano.value = null
+  anprPouzdanost.value = null
+  izdajDpk.value = false
 }
 
 onUnmounted(oslobodiFoto)

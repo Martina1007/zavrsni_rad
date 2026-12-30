@@ -3,8 +3,30 @@ import { copyToClipboard } from 'quasar'
 import { supabase } from '@/boot/supabase'
 import { normalizirajRegistraciju } from './anpr'
 
-const CACHE_KARTE = 'naplata_parkinga_cache_karte'
+const CACHE_KARTE_PREFIKS = 'naplata_parkinga_cache_karte'
 const CACHE_ZONE = 'naplata_parkinga_cache_zone'
+
+function kljucCacheKarata(userId) {
+  return userId ? `${CACHE_KARTE_PREFIKS}_${userId}` : CACHE_KARTE_PREFIKS
+}
+
+// Briše lokalnu predmemoriju karata svih korisnika pri odjavi (sprječava curenje na dijeljenom uređaju)
+export function ocistiKorisnickiCache() {
+  try {
+    const zaBrisanje = []
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i)
+      if (k && k.startsWith(CACHE_KARTE_PREFIKS)) {
+        zaBrisanje.push(k)
+      }
+    }
+    for (const k of zaBrisanje) {
+      localStorage.removeItem(k)
+    }
+  } catch {
+    // ignoriraj grešku localStoragea
+  }
+}
 
 // ----- Zone parkinga -----
 export async function dohvatiZone(samoAktivne = true) {
@@ -31,6 +53,7 @@ export async function spremiZonu(zona) {
     sifra: zona.sifra.trim().toUpperCase(),
     naziv: zona.naziv.trim(),
     cijena_po_satu: Number(zona.cijena_po_satu),
+    cijena_dpk: Number(zona.cijena_dpk ?? 15),
     boja: zona.boja || '#1565c0',
     opis: zona.opis?.trim() || null,
     aktivna: Boolean(zona.aktivna),
@@ -76,12 +99,16 @@ export async function dohvatiMojaVozila() {
   return data
 }
 
-export async function dodajVozilo(registracija, opis = '') {
+export async function dodajVozilo(registracija, opis = '', drzava = 'HR') {
   const regCisto = registracija.trim().toUpperCase()
   const regNorm = normalizirajRegistraciju(regCisto)
+  const kodDrzave = String(drzava || 'HR')
+    .trim()
+    .toUpperCase()
   const { data, error } = await supabase
     .from('moja_vozila')
     .insert({
+      drzava: kodDrzave || 'HR',
       registracija: regCisto,
       registracija_norm: regNorm,
       opis: opis.trim() || null,
@@ -97,8 +124,8 @@ export async function obrisiVozilo(id) {
   if (error) throw error
 }
 
-// ----- Parkirne karte (s offline predmemorijom u localStorage) -----
-export async function dohvatiMojeKarte() {
+// ----- Parkirne karte (s offline predmemorijom izoliranom po korisniku) -----
+export async function dohvatiMojeKarte(userId = null) {
   const { data, error } = await supabase
     .from('parkirne_karte')
     .select(
@@ -106,13 +133,17 @@ export async function dohvatiMojeKarte() {
     )
     .order('vrijeme_pocetka', { ascending: false })
   if (error) throw error
-  localStorage.setItem(CACHE_KARTE, JSON.stringify(data))
+  const uid = userId || data?.[0]?.user_id || null
+  if (uid) {
+    localStorage.setItem(kljucCacheKarata(uid), JSON.stringify(data))
+  }
   return data
 }
 
-export function dohvatiCacheKarata() {
+export function dohvatiCacheKarata(userId = null) {
+  if (!userId) return []
   try {
-    return JSON.parse(localStorage.getItem(CACHE_KARTE)) || []
+    return JSON.parse(localStorage.getItem(kljucCacheKarata(userId))) || []
   } catch {
     return []
   }
@@ -145,6 +176,7 @@ export async function dohvatiAktivnuKartuZaVozilo(registracija) {
 // Poziva sigurnu RPC funkciju na bazi (baza računa iznos i vrijeme_isteka)
 export async function platiParking({
   registracija,
+  drzava = 'HR',
   zonaId,
   nacinPlacanjaId,
   brojSati,
@@ -158,12 +190,13 @@ export async function platiParking({
     p_broj_sati: brojSati,
     p_lat: lat,
     p_lng: lng,
+    p_drzava: drzava || 'HR',
   })
   if (error) throw error
   return data
 }
 
-// Produženje postojeće karte (+1h ili više)
+// Produženje postojeće aktivne karte (+1h ili više, do ukupno 24 h)
 export async function produziParking(kartaId, dodatniSati = 1) {
   const { data, error } = await supabase.rpc('produzi_parking', {
     p_karta_id: kartaId,

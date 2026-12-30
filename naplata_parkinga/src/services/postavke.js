@@ -7,6 +7,8 @@ const ZADANO = {
   tamniNacin: false,
   autoLokacija: true,
   zadanaRegistracija: '',
+  zadanaDrzava: 'HR',
+  aktivnaZonaKontroleId: null,
   anprUrl: '',
 }
 

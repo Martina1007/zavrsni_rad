@@ -142,7 +142,7 @@
         </div>
         <div class="row items-center justify-between q-mt-sm">
           <div class="tablica-oznaka">
-            <span class="tablica-oznaka__eu">HR</span>
+            <span class="tablica-oznaka__eu">{{ aktivnaKarta.drzava || 'HR' }}</span>
             <span class="tablica-oznaka__tekst">{{ aktivnaKarta.registracija }}</span>
           </div>
           <div class="text-right">
@@ -190,7 +190,7 @@
 import { ref, onMounted, watch } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
-import { jePrijavljen, jeAdmin } from '@/services/auth'
+import { korisnik, jePrijavljen, jeAdmin } from '@/services/auth'
 import {
   dohvatiMojeKarte,
   dohvatiCacheKarata,
@@ -215,10 +215,11 @@ async function ucitajAktivnu() {
     return
   }
   try {
-    const karte = online.value ? await dohvatiMojeKarte() : dohvatiCacheKarata()
+    const uid = korisnik.value?.id
+    const karte = online.value ? await dohvatiMojeKarte(uid) : dohvatiCacheKarata(uid)
     aktivnaKarta.value = karte.find((k) => jeKartaAktivna(k)) || null
   } catch {
-    const cache = dohvatiCacheKarata()
+    const cache = dohvatiCacheKarata(korisnik.value?.id)
     aktivnaKarta.value = cache.find((k) => jeKartaAktivna(k)) || null
   }
 }

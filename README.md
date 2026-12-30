@@ -31,3 +31,4 @@ npm run dev
 ## Verzioniranje
 
 - **`v1.0`** — Polazna verzija (objedinjeni kod mobilne aplikacije i ANPR AI modula iz izvornih projekata prije nadogradnji za završni rad).
+- **`v2.0`** — Sigurnosni i funkcionalni popravci aplikacije i baze: zabrana direktnog upisa karata (RLS + RPC), privatni Storage (`signed URL` / GDPR), provjera zone pri kontroli (`placeno` / `kriva_zona` / `nije_placeno`), retroaktivna provjera za offline sinkronizaciju, transliteracija hrvatskih dijakritičkih znakova (`ČĆŠŽĐ`), odabir svih europskih država tablice, stepper trajanja 1–24 h, izdavanje DPK, ANPR telemetrija, pretraga/filtri/statistika kontrola i zaseban Android `applicationId` (`hr.veleri.naplataparkinga.anpr`).

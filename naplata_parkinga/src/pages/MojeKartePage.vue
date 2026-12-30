@@ -24,7 +24,7 @@
         >
           <div class="row items-center justify-between q-mb-sm">
             <div class="tablica-oznaka">
-              <span class="tablica-oznaka__eu">HR</span>
+              <span class="tablica-oznaka__eu">{{ k.drzava || 'HR' }}</span>
               <span class="tablica-oznaka__tekst">{{ k.registracija }}</span>
             </div>
             <q-badge color="positive" :label="$t('karte.aktivna')" />
@@ -94,6 +94,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
+import { korisnik } from '@/services/auth'
 import { dohvatiMojeKarte, dohvatiCacheKarata, porukaGreskeBaze } from '@/services/parking'
 import { online } from '@/services/mreza'
 import {
@@ -120,16 +121,17 @@ const prosleKarte = computed(() => karte.value.filter((k) => !jeKartaAktivna(k, 
 
 async function ucitaj() {
   ucitavanje.value = true
+  const uid = korisnik.value?.id
   try {
     if (online.value) {
-      karte.value = await dohvatiMojeKarte()
+      karte.value = await dohvatiMojeKarte(uid)
       izCachea.value = false
     } else {
-      karte.value = dohvatiCacheKarata()
+      karte.value = dohvatiCacheKarata(uid)
       izCachea.value = true
     }
   } catch (err) {
-    const cache = dohvatiCacheKarata()
+    const cache = dohvatiCacheKarata(uid)
     if (cache.length) {
       karte.value = cache
       izCachea.value = true

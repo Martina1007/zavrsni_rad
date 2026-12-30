@@ -53,18 +53,27 @@ export function dohvatiKandidateAnprUrl() {
 
 export const jeAnprAktivan = true
 
-// Normalizacija za usporedbu s bazom: "ri-123 ab" -> "RI123AB"
+const DIJAKRITICI = {
+  Č: 'C',
+  Ć: 'C',
+  Š: 'S',
+  Ž: 'Z',
+  Đ: 'D',
+}
+
+// Normalizacija za usporedbu s bazom i OCR-om: "ČK-123 ab" -> "CK123AB"
 export function normalizirajRegistraciju(tekst) {
   return String(tekst || '')
     .toUpperCase()
+    .replace(/[ČĆŠŽĐ]/g, (z) => DIJAKRITICI[z] || z)
     .replace(/[^A-Z0-9]/g, '')
 }
 
-// Lijepi prikaz velikim slovima bez suvišnih razmaka
+// Lijepi prikaz velikim slovima (zadržava hrvatske dijakritičke znakove ČĆŠŽĐ)
 export function urediUnosRegistracije(tekst) {
   return String(tekst || '')
     .toUpperCase()
-    .replace(/[^A-Z0-9-\s]/g, '')
+    .replace(/[^A-Z0-9ČĆŠŽĐ-\s]/g, '')
     .trim()
 }
 

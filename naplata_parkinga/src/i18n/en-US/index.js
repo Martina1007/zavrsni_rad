@@ -1,6 +1,6 @@
 export default {
   app: {
-    naslov: 'Parking Pay',
+    naslov: 'Parking Pay ANPR',
     offline: 'Offline',
   },
 
@@ -67,10 +67,13 @@ export default {
   plati: {
     naslov: 'Pay Parking',
     spremljenaVozila: 'Quick vehicle select',
+    drzava: 'Country',
     registracija: 'License plate',
-    registracijaUputa: 'E.g. RI-123-AB (spaces and dashes are optional)',
+    registracijaUputa: 'E.g. RI-123-AB or ČK-456-CD (spaces and dashes are optional)',
     odaberiZonu: 'Choose a parking zone',
-    trajanje: 'Parking duration',
+    trajanje: 'Parking duration (1–24 h)',
+    trajanjeSati: '{sati} h',
+    cijelidan: '24 h',
     nacinPlacanja: 'Payment method',
     lokacijaVozila: 'Parked car GPS location',
     nemaLokacije: 'Location not captured',
@@ -82,8 +85,10 @@ export default {
     aktivnaNapomena: 'Vehicle {reg} already has active parking in {zona} until {vrijeme}.',
     vecPlacenoIstaZonaNaslov: 'Parking already paid',
     vecPlacenoIstaZonaPoruka:
-      'Vehicle {reg} already has an active ticket in {zona} until {vrijeme}. Would you like to extend the existing ticket by 1 hour?',
-    produziZa1hGumb: 'Extend by 1 hour',
+      'Vehicle {reg} already has an active ticket in {zona} until {vrijeme}. Would you like to extend the existing ticket by {sati} h?',
+    produziZaSateGumb: 'Extend by +{sati} h',
+    maksimalnoSatiPoruka:
+      'The active ticket already lasts {trenutno} h, so adding {dodatno} h exceeds the 24 h maximum. You can extend by up to {ostalo} h.',
     vecPlacenoDrugaZonaNaslov: 'Active parking in another zone',
     vecPlacenoDrugaZonaPoruka:
       'Vehicle {reg} already has active parking in {staraZona} until {vrijeme}. Are you sure you want to pay for a new ticket in {novaZona}?',
@@ -107,7 +112,8 @@ export default {
     kopirajKoordinate: 'Copy coordinates',
     koordinateKopirane: 'Coordinates copied!',
     produzi1h: 'Extend +1h',
-    produzenoPoruka: 'Parking extended by 1 hour!',
+    produzenoPoruka: 'Parking extended successfully!',
+    dostignutMaksimum: 'Maximum ticket duration (24 h) reached.',
     podijeli: 'Share',
   },
 
@@ -122,32 +128,52 @@ export default {
 
   kontrola: {
     naslov: 'Field Vehicle Inspection',
+    zonaKontrole: 'Active inspection zone',
+    sveZone: 'All zones (show paid zone only)',
+    zonaKontroleUputa: 'Select the zone you are currently inspecting (saved automatically)',
     uputaKamera: 'Take a photo of the license plate or pick an image from gallery',
     uslikaj: 'Take photo',
     galerija: 'Gallery',
     upisiTablicu: 'Vehicle license plate',
-    tablicaUputa: 'Enter the plate number (e.g. RI-123-AB)',
+    tablicaUputa: 'Auto-filled by ANPR or enter manually (e.g. RI-123-AB)',
     provjeriGumb: 'Check payment status',
     placeno: 'PARKING PAID',
+    krivaZona: 'WRONG ZONE',
     nijePlaceno: 'NOT PAID',
+    krivaZonaOpis:
+      'Vehicle has an active ticket for {placenaZona}, but is being inspected in {trazenaZona}!',
     preostalo: 'Time remaining',
     korisnik: 'Ticket holder',
     nemaVazeceKarte: 'No active parking ticket found for this license plate.',
+    izdajDpk: 'Issue daily penalty ticket (DPK)',
+    dpkIznos: 'DPK fee: {iznos}',
+    dpkOznaka: 'DPK issued',
+    anprTelemetrija: 'ANPR reading',
+    anprOcitanoTekst: 'AI: {reg} ({postotak}%)',
+    anprIspravljeno: 'manually corrected',
     lokacijaKontrole: 'Inspection GPS location',
     napomena: 'Inspector note (optional)',
     spremiZapisnik: 'Save inspection',
     zapisnikSpremljen: 'Inspection record saved!',
     nemaKontrola: 'No saved inspections yet.',
+    nemaRezultata: 'No inspections match the current filter.',
     prikaziNaKarti: 'View inspection location on map',
     anprUcitavanje: 'Recognizing license plate...',
     anprPrepoznato: 'Plate recognized: {reg} ({postotak}%)',
     anprNijePronadena: 'No license plate detected — please enter it manually.',
     anprGreska: 'ANPR service unavailable — please enter the plate manually.',
     offlineNapomena:
-      'You are offline. You can take a photo, enter the plate and save the inspection locally — it will sync automatically when back online.',
+      'You are offline. You can take a photo, enter the plate and save locally — payment status will be verified for this exact timestamp when back online.',
     spremiLokalnoGumb: 'Save on device (offline)',
     popisNedostupanOffline:
       'Saved inspections from the server will appear when you are back online.',
+    pretraziTablicu: 'Search by plate or note...',
+    filterSve: 'All',
+    statDanas: 'Today',
+    statUkupno: 'Total',
+    statNeplaceno: 'Violations',
+    statDpk: 'DPK issued',
+    zonaKontrolePrikaz: 'Inspection zone',
   },
 
   red: {
@@ -166,6 +192,7 @@ export default {
     sifra: 'Code (e.g. Z1)',
     naziv: 'Zone name',
     cijena: 'Hourly rate',
+    cijenaDpk: 'Daily ticket (DPK) fee',
     boja: 'Badge color',
     opis: 'Description / streets',
     aktivna: 'Zone is active',
@@ -191,17 +218,19 @@ export default {
 
   oAplikaciji: {
     naslov: 'About the Application',
-    opis: 'Parking Pay lets drivers quickly purchase and extend parking tickets, track active tickets, and easily find their parked car on the map.',
+    opis: 'Parking Pay ANPR lets drivers quickly purchase and extend parking tickets, track active tickets, and easily find their parked car on the map.',
     opisAdmin:
-      'Parking Pay enables field inspectors to verify parking payments via camera and automatic plate recognition, work offline with automatic sync, and manage parking zones.',
+      'Parking Pay ANPR enables field inspectors to verify parking payments by zone via camera and automatic plate recognition, issue daily tickets (DPK), work offline with retroactive sync, and manage parking zones.',
     mogucnostiNaslov: 'What you can do',
     mogucnosti: {
-      placanje: 'Purchase and extend parking tickets for any zone in just a few taps',
+      placanje: 'Purchase and extend parking tickets (1–24 h) for any zone in just a few taps',
       karte: 'Track active and past tickets and share receipts instantly',
       lokacija: 'Save your parked car location and navigate back on the map',
-      kontrola: 'Capture vehicle photos in the field, auto-read plates, and verify payment status',
-      offlineKontrola: 'Save inspections offline on the device and sync automatically when online',
-      zoneAdmin: 'Browse inspection history and manage parking zones and hourly rates',
+      kontrola:
+        'Capture vehicle photos in the field, auto-read plates, verify zones, and issue DPK',
+      offlineKontrola:
+        'Save inspections offline on the device with accurate retroactive verification when online',
+      zoneAdmin: 'Filter inspection history with statistics and manage parking zones and rates',
     },
   },
 

@@ -1,8 +1,8 @@
 {
   "name": "naplata-parkinga",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Mobilna aplikacija za naplatu i kontrolu parkinga (ANPR)",
-  "productName": "Naplata Parkinga",
+  "productName": "Naplata Parkinga ANPR",
   "type": "module",
   "private": true,
   "scripts": {

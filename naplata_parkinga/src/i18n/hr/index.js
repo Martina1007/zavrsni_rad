@@ -1,6 +1,6 @@
 export default {
   app: {
-    naslov: 'Naplata Parkinga',
+    naslov: 'Naplata Parkinga ANPR',
     offline: 'Offline',
   },
 
@@ -67,10 +67,13 @@ export default {
   plati: {
     naslov: 'Plati parking',
     spremljenaVozila: 'Brzi odabir vozila',
+    drzava: 'Država',
     registracija: 'Registarska oznaka',
-    registracijaUputa: 'Npr. RI-123-AB (razmaci i crtice nisu obavezni)',
+    registracijaUputa: 'Npr. RI-123-AB ili ČK-456-CD (razmaci i crtice nisu obavezni)',
     odaberiZonu: 'Odaberite zonu parkinga',
-    trajanje: 'Trajanje parkinga',
+    trajanje: 'Trajanje parkinga (1–24 h)',
+    trajanjeSati: '{sati} h',
+    cijelidan: '24 h',
     nacinPlacanja: 'Način plaćanja',
     lokacijaVozila: 'GPS lokacija parkiranog vozila',
     nemaLokacije: 'Lokacija nije dohvaćena',
@@ -82,8 +85,10 @@ export default {
     aktivnaNapomena: 'Vozilo {reg} već ima aktivan parking u zoni {zona} do {vrijeme}.',
     vecPlacenoIstaZonaNaslov: 'Parking je već plaćen',
     vecPlacenoIstaZonaPoruka:
-      'Za vozilo {reg} već imate aktivan parking u zoni {zona} do {vrijeme}. Želite li produžiti postojeću kartu za 1 sat?',
-    produziZa1hGumb: 'Produži za 1 sat',
+      'Za vozilo {reg} već imate aktivan parking u zoni {zona} do {vrijeme}. Želite li produžiti postojeću kartu za {sati} h?',
+    produziZaSateGumb: 'Produži za +{sati} h',
+    maksimalnoSatiPoruka:
+      'Postojeća karta već traje {trenutno} h, pa produženje za {dodatno} h prelazi maksimum od 24 h. Možete produžiti najviše za {ostalo} h.',
     vecPlacenoDrugaZonaNaslov: 'Aktivan parking u drugoj zoni',
     vecPlacenoDrugaZonaPoruka:
       'Vozilo {reg} već ima aktivan parking u zoni {staraZona} do {vrijeme}. Jeste li sigurni da želite platiti novu kartu u zoni {novaZona}?',
@@ -107,7 +112,8 @@ export default {
     kopirajKoordinate: 'Kopiraj koordinate',
     koordinateKopirane: 'Koordinate su kopirane!',
     produzi1h: 'Produži +1h',
-    produzenoPoruka: 'Parking je produžen za 1 sat!',
+    produzenoPoruka: 'Parking je uspješno produžen!',
+    dostignutMaksimum: 'Dostignuto je maksimalno trajanje karte (24 h).',
     podijeli: 'Podijeli',
   },
 
@@ -122,31 +128,51 @@ export default {
 
   kontrola: {
     naslov: 'Terenska kontrola vozila',
+    zonaKontrole: 'Aktivna zona kontrole',
+    sveZone: 'Sve zone (samo prikaži zonu karte)',
+    zonaKontroleUputa: 'Odaberite zonu u kojoj se trenutno nalazite (pamti se)',
     uputaKamera: 'Fotografirajte registarsku oznaku vozila ili odaberite sliku iz galerije',
     uslikaj: 'Uslikaj',
     galerija: 'Galerija',
     upisiTablicu: 'Registarska oznaka vozila',
-    tablicaUputa: 'Upišite očitanu tablicu (npr. RI-123-AB)',
+    tablicaUputa: 'Očitava ANPR ili upišite ručno (npr. RI-123-AB)',
     provjeriGumb: 'Provjeri naplatu',
     placeno: 'PARKING PLAĆEN',
+    krivaZona: 'KRIVA ZONA',
     nijePlaceno: 'NIJE PLAĆENO',
+    krivaZonaOpis:
+      'Vozilo ima aktivnu kartu za {placenaZona}, ali se kontrolira u zoni {trazenaZona}!',
     preostalo: 'Preostalo vrijeme',
     korisnik: 'Vlasnik karte',
     nemaVazeceKarte: 'Za ovu registarsku oznaku trenutno ne postoji važeća parkirna karta.',
+    izdajDpk: 'Izdaj dnevnu parkirnu kartu (DPK)',
+    dpkIznos: 'Iznos DPK: {iznos}',
+    dpkOznaka: 'DPK izdana',
+    anprTelemetrija: 'ANPR očitanje',
+    anprOcitanoTekst: 'AI: {reg} ({postotak}%)',
+    anprIspravljeno: 'ručno ispravljeno',
     lokacijaKontrole: 'GPS lokacija kontrole',
     napomena: 'Napomena kontrolora (opcionalno)',
     spremiZapisnik: 'Spremi kontrolu',
     zapisnikSpremljen: 'Zapisnik kontrole je spremljen!',
     nemaKontrola: 'Još nema spremljenih kontrola.',
+    nemaRezultata: 'Nema kontrola za zadani filtar.',
     prikaziNaKarti: 'Prikaži lokaciju kontrole na karti',
     anprUcitavanje: 'Prepoznavanje registarske oznake...',
     anprPrepoznato: 'Prepoznata tablica: {reg} ({postotak}%)',
     anprNijePronadena: 'Tablica nije pronađena na slici — upišite je ručno.',
     anprGreska: 'ANPR servis nije dostupan — upišite tablicu ručno.',
     offlineNapomena:
-      'Nemate internetsku vezu. Možete uslikati vozilo, upisati tablicu i spremiti kontrolu lokalno na uređaj — poslat će se čim se veza vrati.',
+      'Nemate internetsku vezu. Možete uslikati vozilo, upisati tablicu i spremiti kontrolu lokalno — status naplate provjerit će se točno za ovo vrijeme kad se veza vrati.',
     spremiLokalnoGumb: 'Spremi na uređaj (bez interneta)',
     popisNedostupanOffline: 'Spremljene kontrole iz baze prikazat će se čim se veza vrati.',
+    pretraziTablicu: 'Pretraži po registraciji ili napomeni...',
+    filterSve: 'Sve',
+    statDanas: 'Danas',
+    statUkupno: 'Ukupno',
+    statNeplaceno: 'Prekršaji',
+    statDpk: 'Izdane DPK',
+    zonaKontrolePrikaz: 'Zona kontrole',
   },
 
   red: {
@@ -165,6 +191,7 @@ export default {
     sifra: 'Šifra (npr. Z1)',
     naziv: 'Naziv zone',
     cijena: 'Cijena po satu',
+    cijenaDpk: 'Cijena DPK (dnevna karta)',
     boja: 'Boja oznake',
     opis: 'Opis / ulice',
     aktivna: 'Zona je aktivna',
@@ -190,19 +217,19 @@ export default {
 
   oAplikaciji: {
     naslov: 'O aplikaciji',
-    opis: 'Mobilna aplikacija Naplata Parkinga omogućuje vozačima brzu kupnju i produženje parkirnih karata, praćenje aktivnih karata te jednostavno pronalaženje parkiranog vozila.',
+    opis: 'Mobilna aplikacija Naplata Parkinga ANPR omogućuje vozačima brzu kupnju i produženje parkirnih karata, praćenje aktivnih karata te jednostavno pronalaženje parkiranog vozila.',
     opisAdmin:
-      'Mobilna aplikacija Naplata Parkinga omogućuje terenskim kontrolorima brzu provjeru naplate putem kamere i automatskog prepoznavanja tablica, rad bez interneta te upravljanje parkirnim zonama.',
+      'Mobilna aplikacija Naplata Parkinga ANPR omogućuje terenskim kontrolorima brzu provjeru naplate po zonama putem kamere i automatskog prepoznavanja tablica, izdavanje DPK, rad bez interneta te upravljanje parkirnim zonama.',
     mogucnostiNaslov: 'Što možete raditi u aplikaciji',
     mogucnosti: {
-      placanje: 'Kupiti i produžiti parkirnu kartu za odabranu zonu u nekoliko dodira',
+      placanje: 'Kupiti i produžiti parkirnu kartu (1–24 h) za odabranu zonu u nekoliko dodira',
       karte: 'Pratiti aktivne i prethodne karte te jednim dodirom podijeliti potvrdu',
       lokacija: 'Spremiti lokaciju parkiranog vozila i lako se vratiti do njega na karti',
       kontrola:
-        'Na terenu fotografirati vozilo, automatski očitati tablicu i provjeriti status naplate',
+        'Na terenu fotografirati vozilo, automatski očitati tablicu, provjeriti zonu i izdati DPK',
       offlineKontrola:
-        'Spremiti kontrole na uređaj bez interneta uz automatsko slanje pri povratku veze',
-      zoneAdmin: 'Pregledavati povijest kontrola i uređivati parkirne zone i cijene',
+        'Spremiti kontrole na uređaj bez interneta uz točnu retroaktivnu provjeru pri povratku veze',
+      zoneAdmin: 'Filtrirati povijest kontrola sa statistikom i uređivati parkirne zone i cijene',
     },
   },
 

@@ -1,22 +1,21 @@
 <template>
-  <!-- Dijalog s detaljima terenske kontrole (fotografija, status, GPS lokacija, dijeljenje, brisanje) -->
+  <!-- Dijalog s detaljima terenske kontrole (privatna fotografija preko signed URL, status, zona, DPK, ANPR, GPS) -->
   <q-dialog v-if="kontrola" v-model="prikazi">
     <q-card class="full-width" style="max-width: 460px">
-      <q-img v-if="kontrola.foto" :src="urlFotoKontrole(kontrola.foto)" ratio="4/3" />
+      <q-img v-if="fotoUrl" :src="fotoUrl" ratio="4/3" />
 
       <q-card-section>
         <div class="row items-center justify-between q-mb-xs">
           <div class="tablica-oznaka">
-            <span class="tablica-oznaka__eu">HR</span>
+            <span v-if="kontrola.karta?.drzava" class="tablica-oznaka__eu">
+              {{ kontrola.karta.drzava }}
+            </span>
             <span class="tablica-oznaka__tekst">{{ kontrola.registracija_unos }}</span>
           </div>
           <q-badge
-            :color="kontrola.status_naplate === 'placeno' ? 'positive' : 'negative'"
-            :label="
-              kontrola.status_naplate === 'placeno'
-                ? $t('kontrola.placeno')
-                : $t('kontrola.nijePlaceno')
-            "
+            :color="bojaStatusa"
+            :text-color="kontrola.status_naplate === 'kriva_zona' ? 'dark' : 'white'"
+            :label="tekstStatusa"
           />
         </div>
 
@@ -24,7 +23,11 @@
           {{ formatDatumVrijeme(kontrola.vrijeme_kontrole) }}
         </div>
 
-        <div v-if="kontrola.karta" class="q-mt-sm">
+        <div v-if="kontrola.zona" class="q-mt-sm">
+          <strong>{{ $t('kontrola.zonaKontrolePrikaz') }}:</strong> {{ kontrola.zona.naziv }}
+        </div>
+
+        <div v-if="kontrola.karta" class="q-mt-xs">
           <div>
             <strong>{{ $t('karte.zona') }}:</strong> {{ kontrola.karta.zona?.naziv }}
           </div>
@@ -32,6 +35,33 @@
             <strong>{{ $t('karte.vrijediDo') }}:</strong>
             {{ formatDatumVrijeme(kontrola.karta.vrijeme_isteka) }}
           </div>
+        </div>
+
+        <div v-if="kontrola.dpk_izdana" class="q-mt-sm">
+          <q-badge color="deep-orange" class="q-pa-xs">
+            {{ $t('kontrola.dpkOznaka') }}
+            <span v-if="kontrola.dpk_iznos != null"> · {{ formatEuro(kontrola.dpk_iznos) }}</span>
+          </q-badge>
+        </div>
+
+        <div v-if="kontrola.anpr_ocitano" class="row items-center q-gutter-xs q-mt-sm">
+          <q-chip dense color="blue-1" text-color="primary" icon="smart_toy">
+            {{
+              $t('kontrola.anprOcitanoTekst', {
+                reg: kontrola.anpr_ocitano,
+                postotak: Math.round((kontrola.anpr_pouzdanost ?? 0) * 100),
+              })
+            }}
+          </q-chip>
+          <q-chip
+            v-if="kontrola.rucno_ispravljeno"
+            dense
+            color="amber-2"
+            text-color="dark"
+            icon="edit"
+          >
+            {{ $t('kontrola.anprIspravljeno') }}
+          </q-chip>
         </div>
 
         <p v-if="kontrola.napomena" class="q-mt-sm q-mb-none">{{ kontrola.napomena }}</p>
@@ -97,10 +127,11 @@
 </template>
 
 <script setup>
+import { ref, computed, watch } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import { Share } from '@capacitor/share'
-import { obrisiKontrolu, urlFotoKontrole } from '@/services/kontrola'
+import { obrisiKontrolu, potpisaniUrlFotoKontrole } from '@/services/kontrola'
 import {
   kartaUrl,
   formatKoordinate,
@@ -109,7 +140,7 @@ import {
   porukaGreskeBaze,
 } from '@/services/parking'
 import { online } from '@/services/mreza'
-import { formatDatumVrijeme } from '@/utils/format'
+import { formatDatumVrijeme, formatEuro } from '@/utils/format'
 
 const $q = useQuasar()
 const { t } = useI18n()
@@ -120,21 +151,48 @@ const props = defineProps({
 })
 const emit = defineEmits(['obrisano'])
 
+const fotoUrl = ref(null)
+
+watch(
+  () => props.kontrola?.foto,
+  async (putanja) => {
+    fotoUrl.value = null
+    if (putanja) {
+      fotoUrl.value = await potpisaniUrlFotoKontrole(putanja)
+    }
+  },
+  { immediate: true },
+)
+
+const bojaStatusa = computed(() => {
+  if (props.kontrola?.status_naplate === 'placeno') return 'positive'
+  if (props.kontrola?.status_naplate === 'kriva_zona') return 'warning'
+  return 'negative'
+})
+
+const tekstStatusa = computed(() => {
+  if (props.kontrola?.status_naplate === 'placeno') return t('kontrola.placeno')
+  if (props.kontrola?.status_naplate === 'kriva_zona') return t('kontrola.krivaZona')
+  return t('kontrola.nijePlaceno')
+})
+
 async function podijeli() {
   const k = props.kontrola
-  const status = k.status_naplate === 'placeno' ? t('kontrola.placeno') : t('kontrola.nijePlaceno')
   try {
     await Share.share({
       title: `${t('kontrola.naslov')} - ${k.registracija_unos}`,
       text: [
-        `${k.registracija_unos} – ${status}`,
+        `${k.registracija_unos} – ${tekstStatusa.value}`,
         formatDatumVrijeme(k.vrijeme_kontrole),
+        k.zona ? `${t('kontrola.zonaKontrolePrikaz')}: ${k.zona.naziv}` : '',
+        k.dpk_izdana
+          ? `${t('kontrola.dpkOznaka')}${k.dpk_iznos != null ? ': ' + formatEuro(k.dpk_iznos) : ''}`
+          : '',
         k.napomena || '',
         k.lat && k.lng ? kartaUrl(k.lat, k.lng) : '',
       ]
         .filter(Boolean)
         .join('\n'),
-      url: k.foto ? urlFotoKontrole(k.foto) : undefined,
     })
   } catch {
     // korisnik je zatvorio dijeljenje

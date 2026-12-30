@@ -1,15 +1,25 @@
+-- ==============================================================================
+-- Naplata Parkinga ANPR (v2.0 - Završni rad)
+-- Kompletna SQL migracija za PostgreSQL / Supabase
+-- ==============================================================================
 
 -- ------------------------------------------------------------------------------
 -- 1. POMOĆNE FUNKCIJE
 -- ------------------------------------------------------------------------------
 
--- Normalizacija registarske oznake: "ri-123 ab" -> "RI123AB"
+-- Normalizacija registarske oznake s transliteracijom hrvatskih dijakritičkih znakova:
+-- "ČK-123-AB" -> "CK123AB", "VŽ 456 CD" -> "VZ456CD", "ri-123 ab" -> "RI123AB"
 create or replace function public.normaliziraj_registraciju(tekst text)
 returns text
 language sql
 immutable
 as $$
-  select upper(regexp_replace(coalesce(tekst, ''), '[^A-Za-z0-9]', '', 'g'));
+  select regexp_replace(
+    translate(upper(coalesce(tekst, '')), 'ČĆŠŽĐčćšžđ', 'CCSZDCCSZD'),
+    '[^A-Z0-9]',
+    '',
+    'g'
+  );
 $$;
 
 -- ------------------------------------------------------------------------------
@@ -38,16 +48,20 @@ as $$
   );
 $$;
 
--- Šifrarnik zona parkinga
+-- Šifrarnik zona parkinga (uključuje cijenu dnevne parkirne karte - DPK)
 create table if not exists public.zone_parkinga (
   id             bigint generated always as identity primary key,
   sifra          text not null unique,
   naziv          text not null,
   cijena_po_satu numeric(6, 2) not null check (cijena_po_satu >= 0),
+  cijena_dpk     numeric(6, 2) not null default 15.00 check (cijena_dpk >= 0),
   boja           text not null default '#1565c0',
   opis           text,
   aktivna        boolean not null default true
 );
+
+alter table public.zone_parkinga
+  add column if not exists cijena_dpk numeric(6, 2) not null default 15.00 check (cijena_dpk >= 0);
 
 -- Šifrarnik načina plaćanja
 create table if not exists public.nacini_placanja (
@@ -57,10 +71,11 @@ create table if not exists public.nacini_placanja (
   aktivan boolean not null default true
 );
 
--- Spremljena vozila / registarske tablice korisnika
+-- Spremljena vozila / registarske tablice korisnika (uključuje oznaku europske države)
 create table if not exists public.moja_vozila (
   id                bigint generated always as identity primary key,
   user_id           uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  drzava            text not null default 'HR',
   registracija      text not null,
   registracija_norm text not null,
   opis              text,
@@ -68,10 +83,14 @@ create table if not exists public.moja_vozila (
   unique (user_id, registracija_norm)
 );
 
--- Parkirne karte (glavna transakcijska tablica)
+alter table public.moja_vozila
+  add column if not exists drzava text not null default 'HR';
+
+-- Parkirne karte (glavna transakcijska tablica; upis isključivo kroz sigurne RPC funkcije)
 create table if not exists public.parkirne_karte (
   id                bigint generated always as identity primary key,
   user_id           uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  drzava            text not null default 'HR',
   registracija      text not null,
   registracija_norm text not null,
   zona_id           bigint not null references public.zone_parkinga(id) on delete restrict,
@@ -84,23 +103,38 @@ create table if not exists public.parkirne_karte (
   lng               double precision
 );
 
+alter table public.parkirne_karte
+  add column if not exists drzava text not null default 'HR';
+
 create index if not exists idx_parkirne_karte_reg_istek
   on public.parkirne_karte (registracija_norm, vrijeme_isteka desc);
 
--- Terenske kontrole (admin provjerava tablicu kamerom i sprema zapisnik + fotografiju)
+-- Terenske kontrole (zona kontrole, 3 statusa, ANPR telemetrija, opcija DPK, privatna fotografija)
 create table if not exists public.kontrole (
   id                bigint generated always as identity primary key,
   admin_id          uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  zona_id           bigint references public.zone_parkinga(id) on delete set null,
   registracija_unos text not null,
   registracija_norm text not null,
-  status_naplate    text not null check (status_naplate in ('placeno', 'nije_placeno')),
+  status_naplate    text not null check (status_naplate in ('placeno', 'kriva_zona', 'nije_placeno')),
   karta_id          bigint references public.parkirne_karte(id) on delete set null,
+  anpr_ocitano      text,
+  anpr_pouzdanost   numeric(5, 4),
+  rucno_ispravljeno boolean not null default false,
+  dpk_izdana        boolean not null default false,
+  dpk_iznos         numeric(6, 2),
   foto              text,
   lat               double precision,
   lng               double precision,
   napomena          text,
   vrijeme_kontrole  timestamptz not null default now()
 );
+
+create index if not exists idx_kontrole_vrijeme
+  on public.kontrole (vrijeme_kontrole desc);
+
+create index if not exists idx_kontrole_reg_norm
+  on public.kontrole (registracija_norm);
 
 -- ------------------------------------------------------------------------------
 -- 3. TRIGGER ZA AUTOMATSKO KREIRANJE PROFILA PRI REGISTRACIJI
@@ -129,7 +163,6 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
 
--- Ako već postoje korisnici u auth.users bez profila, popuni ih odmah
 insert into public.profili (id, ime, uloga)
 select id, coalesce(nullif(trim(raw_user_meta_data ->> 'ime'), ''), split_part(email, '@', 1)), 'user'
 from auth.users
@@ -139,6 +172,10 @@ on conflict (id) do nothing;
 -- 4. POSLOVNA LOGIKA NA BAZI (RPC FUNKCIJE - SIGURAN IZRAČUN CIJENE I ROKA)
 -- ------------------------------------------------------------------------------
 
+-- Uklanjamo stare potpise ako se skripta ponovno pokreće
+drop function if exists public.plati_parking(text, bigint, bigint, integer, double precision, double precision);
+drop function if exists public.provjeri_registraciju(text);
+
 -- Sigurno plaćanje parkinga: baza sama izračuna iznos i vrijeme_isteka
 create or replace function public.plati_parking(
   p_registracija      text,
@@ -146,7 +183,8 @@ create or replace function public.plati_parking(
   p_nacin_placanja_id bigint,
   p_broj_sati         integer,
   p_lat               double precision default null,
-  p_lng               double precision default null
+  p_lng               double precision default null,
+  p_drzava            text default 'HR'
 )
 returns public.parkirne_karte
 language plpgsql
@@ -157,6 +195,7 @@ declare
   v_user_id uuid := auth.uid();
   v_reg_cisto text := upper(trim(coalesce(p_registracija, '')));
   v_reg_norm text := public.normaliziraj_registraciju(p_registracija);
+  v_drzava text := upper(coalesce(nullif(trim(p_drzava), ''), 'HR'));
   v_cijena numeric(6, 2);
   v_pocetak timestamptz := now();
   v_karta public.parkirne_karte;
@@ -166,6 +205,9 @@ begin
   end if;
   if length(v_reg_norm) < 3 then
     raise exception 'Neispravna registarska oznaka';
+  end if;
+  if length(v_drzava) > 5 then
+    raise exception 'Neispravna oznaka države';
   end if;
   if p_broj_sati is null or p_broj_sati < 1 or p_broj_sati > 24 then
     raise exception 'Broj sati mora biti između 1 i 24';
@@ -184,11 +226,12 @@ begin
   end if;
 
   insert into public.parkirne_karte (
-    user_id, registracija, registracija_norm, zona_id, nacin_placanja_id,
+    user_id, drzava, registracija, registracija_norm, zona_id, nacin_placanja_id,
     broj_sati, iznos, vrijeme_pocetka, vrijeme_isteka, lat, lng
   )
   values (
     v_user_id,
+    v_drzava,
     v_reg_cisto,
     v_reg_norm,
     p_zona_id,
@@ -206,7 +249,7 @@ begin
 end;
 $$;
 
--- Produženje aktivne parkirne karte (+1h ili više)
+-- Produženje aktivne parkirne karte (+1h ili više, do ukupnog maksimuma 24 h)
 create or replace function public.produzi_parking(
   p_karta_id     bigint,
   p_dodatni_sati integer default 1
@@ -220,12 +263,11 @@ declare
   v_user_id uuid := auth.uid();
   v_karta public.parkirne_karte;
   v_cijena numeric(6, 2);
-  v_baza_isteka timestamptz;
 begin
   if v_user_id is null then
     raise exception 'Morate biti prijavljeni';
   end if;
-  if p_dodatni_sati is null or p_dodatni_sati < 1 or p_dodatni_sati > 12 then
+  if p_dodatni_sati is null or p_dodatni_sati < 1 or p_dodatni_sati > 23 then
     raise exception 'Neispravan broj sati za produženje';
   end if;
 
@@ -237,16 +279,26 @@ begin
     raise exception 'Parkirna karta nije pronađena';
   end if;
 
+  if v_karta.vrijeme_isteka <= now() then
+    raise exception 'Parkirna karta je već istekla. Kupite novu kartu.';
+  end if;
+
+  if (v_karta.broj_sati + p_dodatni_sati) > 24 then
+    raise exception 'Ukupno trajanje karte ne može premašiti 24 sata';
+  end if;
+
   select cijena_po_satu into v_cijena
   from public.zone_parkinga
-  where id = v_karta.zona_id;
+  where id = v_karta.zona_id and aktivna = true;
 
-  v_baza_isteka := greatest(v_karta.vrijeme_isteka, now());
+  if v_cijena is null then
+    raise exception 'Zona parkinga više nije aktivna';
+  end if;
 
   update public.parkirne_karte
   set broj_sati = broj_sati + p_dodatni_sati,
       iznos = round(iznos + (v_cijena * p_dodatni_sati), 2),
-      vrijeme_isteka = v_baza_isteka + make_interval(hours => p_dodatni_sati)
+      vrijeme_isteka = v_karta.vrijeme_isteka + make_interval(hours => p_dodatni_sati)
   where id = p_karta_id
   returning * into v_karta;
 
@@ -254,8 +306,13 @@ begin
 end;
 $$;
 
--- Provjera statusa naplate po registarskoj oznaci (isključivo za administratora/kontrolora)
-create or replace function public.provjeri_registraciju(p_registracija text)
+-- Provjera statusa naplate po registarskoj oznaci, zoni kontrole i točnom vremenu kontrole
+-- (isključivo za administratora/kontrolora; podržava i retroaktivnu offline sinkronizaciju)
+create or replace function public.provjeri_registraciju(
+  p_registracija text,
+  p_zona_id      bigint default null,
+  p_vrijeme      timestamptz default null
+)
 returns jsonb
 language plpgsql
 security definer
@@ -263,16 +320,28 @@ set search_path = public
 as $$
 declare
   v_reg_norm text := public.normaliziraj_registraciju(p_registracija);
+  v_vrijeme timestamptz := coalesce(p_vrijeme, now());
+  v_trazena_zona record;
   v_rezultat record;
+  v_status text;
 begin
   if not public.je_admin() then
     raise exception 'Nemate administratorske ovlasti za kontrolu';
   end if;
 
+  if p_zona_id is not null then
+    select id, sifra, naziv, cijena_dpk into v_trazena_zona
+    from public.zone_parkinga
+    where id = p_zona_id;
+  end if;
+
+  -- Tolerancija +1 min na vrijeme_pocetka sprječava lažni prekršaj kod malog pomaka sata na mobitelu
   select
     k.id as karta_id,
+    k.drzava,
     k.registracija,
     k.registracija_norm,
+    k.zona_id,
     k.vrijeme_pocetka,
     k.vrijeme_isteka,
     k.broj_sati,
@@ -281,25 +350,42 @@ begin
     z.naziv as zona_naziv,
     z.boja as zona_boja,
     p.ime as vlasnik_ime,
-    greatest(0, floor(extract(epoch from (k.vrijeme_isteka - now())) / 60))::integer as preostalo_minuta
+    greatest(0, floor(extract(epoch from (k.vrijeme_isteka - v_vrijeme)) / 60))::integer as preostalo_minuta
   into v_rezultat
   from public.parkirne_karte k
   join public.zone_parkinga z on z.id = k.zona_id
   left join public.profili p on p.id = k.user_id
   where k.registracija_norm = v_reg_norm
-    and k.vrijeme_isteka > now()
-  order by k.vrijeme_isteka desc
+    and k.vrijeme_pocetka <= (v_vrijeme + interval '1 minute')
+    and k.vrijeme_isteka > v_vrijeme
+  order by
+    case when p_zona_id is not null and k.zona_id = p_zona_id then 0 else 1 end,
+    k.vrijeme_isteka desc
   limit 1;
 
   if v_rezultat.karta_id is not null then
+    if p_zona_id is not null and v_rezultat.zona_id <> p_zona_id then
+      v_status := 'kriva_zona';
+    else
+      v_status := 'placeno';
+    end if;
+
     return jsonb_build_object(
-      'placeno', true,
+      'status_naplate', v_status,
+      'placeno', v_status = 'placeno',
+      'kriva_zona', v_status = 'kriva_zona',
       'registracija_norm', v_reg_norm,
       'karta_id', v_rezultat.karta_id,
+      'drzava', v_rezultat.drzava,
       'registracija', v_rezultat.registracija,
+      'zona_id', v_rezultat.zona_id,
       'zona_sifra', v_rezultat.zona_sifra,
       'zona_naziv', v_rezultat.zona_naziv,
       'zona_boja', v_rezultat.zona_boja,
+      'trazena_zona_id', v_trazena_zona.id,
+      'trazena_zona_sifra', v_trazena_zona.sifra,
+      'trazena_zona_naziv', v_trazena_zona.naziv,
+      'trazena_zona_dpk', v_trazena_zona.cijena_dpk,
       'vrijeme_pocetka', v_rezultat.vrijeme_pocetka,
       'vrijeme_isteka', v_rezultat.vrijeme_isteka,
       'broj_sati', v_rezultat.broj_sati,
@@ -310,8 +396,14 @@ begin
   end if;
 
   return jsonb_build_object(
+    'status_naplate', 'nije_placeno',
     'placeno', false,
-    'registracija_norm', v_reg_norm
+    'kriva_zona', false,
+    'registracija_norm', v_reg_norm,
+    'trazena_zona_id', v_trazena_zona.id,
+    'trazena_zona_sifra', v_trazena_zona.sifra,
+    'trazena_zona_naziv', v_trazena_zona.naziv,
+    'trazena_zona_dpk', coalesce(v_trazena_zona.cijena_dpk, 15.00)
   );
 end;
 $$;
@@ -321,21 +413,27 @@ $$;
 -- ------------------------------------------------------------------------------
 
 grant usage on schema public to authenticated;
+
 grant select, insert, update, delete on table
   public.profili,
   public.zone_parkinga,
   public.nacini_placanja,
   public.moja_vozila,
-  public.parkirne_karte,
   public.kontrole
 to authenticated;
+
+-- SIGURNOST (ADR-02): parkirne_karte imaju samo SELECT za authenticated;
+-- kupnja i produženje mogući su ISKLJUČIVO preko SECURITY DEFINER RPC funkcija!
+revoke insert, update, delete on table public.parkirne_karte from authenticated;
+grant select on table public.parkirne_karte to authenticated;
+
 grant usage, select on all sequences in schema public to authenticated;
 grant execute on function
   public.normaliziraj_registraciju(text),
   public.je_admin(),
-  public.plati_parking(text, bigint, bigint, integer, double precision, double precision),
+  public.plati_parking(text, bigint, bigint, integer, double precision, double precision, text),
   public.produzi_parking(bigint, integer),
-  public.provjeri_registraciju(text)
+  public.provjeri_registraciju(text, bigint, timestamptz)
 to authenticated;
 
 -- RLS: profili
@@ -383,7 +481,7 @@ create policy "Vozila - vlastita" on public.moja_vozila
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
--- RLS: parkirne_karte (klijent vidi svoje, admin vidi sve)
+-- RLS: parkirne_karte (klijent vidi svoje, admin vidi sve; izravan unos zabranjen!)
 alter table public.parkirne_karte enable row level security;
 drop policy if exists "Karte - citanje" on public.parkirne_karte;
 create policy "Karte - citanje" on public.parkirne_karte
@@ -391,9 +489,6 @@ create policy "Karte - citanje" on public.parkirne_karte
   using (auth.uid() = user_id or public.je_admin());
 
 drop policy if exists "Karte - unos" on public.parkirne_karte;
-create policy "Karte - unos" on public.parkirne_karte
-  for insert to authenticated
-  with check (auth.uid() = user_id);
 
 -- RLS: kontrole (samo admin)
 alter table public.kontrole enable row level security;
@@ -404,12 +499,20 @@ create policy "Kontrole - samo admin" on public.kontrole
   with check (public.je_admin());
 
 -- ------------------------------------------------------------------------------
--- 6. SUPABASE STORAGE (SPREMNIK ZA FOTOGRAFIJE KONTROLA)
+-- 6. SUPABASE STORAGE (PRIVATNI SPREMNIK ZA FOTOGRAFIJE KONTROLA - GDPR)
 -- ------------------------------------------------------------------------------
 
 insert into storage.buckets (id, name, public)
-values ('kontrole', 'kontrole', true)
-on conflict (id) do nothing;
+values ('kontrole', 'kontrole', false)
+on conflict (id) do update set public = false;
+
+drop policy if exists "Kontrole foto - citanje admin" on storage.objects;
+create policy "Kontrole foto - citanje admin" on storage.objects
+  for select to authenticated
+  using (
+    bucket_id = 'kontrole'
+    and public.je_admin()
+  );
 
 drop policy if exists "Kontrole foto - upload admin" on storage.objects;
 create policy "Kontrole foto - upload admin" on storage.objects
@@ -426,24 +529,23 @@ create policy "Kontrole foto - brisanje admin" on storage.objects
   using (
     bucket_id = 'kontrole'
     and public.je_admin()
-    and (storage.foldername(name))[1] = auth.uid()::text
   );
 
 -- ------------------------------------------------------------------------------
 -- 7. POČETNI ŠIFRARNICI (ZONE PARKINGA I NAČINI PLAĆANJA)
 -- ------------------------------------------------------------------------------
 
-insert into public.zone_parkinga (sifra, naziv, cijena_po_satu, boja, opis, aktivna)
+insert into public.zone_parkinga (sifra, naziv, cijena_po_satu, cijena_dpk, boja, opis, aktivna)
 values
-  ('Z1', 'Zona 1 – Crvena (Strogi centar)', 2.00, '#c62828', 'Korzo, Riva i uža gradska jezgra', true),
-  ('Z2', 'Zona 2 – Žuta (Širi centar)',     1.20, '#ef6c00', 'Brajda, Sušak, Delta i okolne ulice', true),
-  ('Z3', 'Zona 3 – Zelena (Periferija)',    0.70, '#2e7d32', 'Trsat, Krimeja, Kantrida i prigradska parkirališta', true)
+  ('Z1', 'Zona 1 – Crvena (Strogi centar)', 2.00, 20.00, '#c62828', 'Korzo, Riva i uža gradska jezgra', true),
+  ('Z2', 'Zona 2 – Žuta (Širi centar)',     1.20, 15.00, '#ef6c00', 'Brajda, Sušak, Delta i okolne ulice', true),
+  ('Z3', 'Zona 3 – Zelena (Periferija)',    0.70, 10.00, '#2e7d32', 'Trsat, Krimeja, Kantrida i prigradska parkirališta', true)
 on conflict (sifra) do nothing;
 
 insert into public.nacini_placanja (naziv, ikona, aktivan)
 values
-  ('Bankovna kartica',     'credit_card',    true),
-  ('Google / Apple Pay',   'contactless',    true),
-  ('SMS naplata',          'sms',            true),
+  ('Bankovna kartica',     'credit_card',            true),
+  ('Google / Apple Pay',   'contactless',            true),
+  ('SMS naplata',          'sms',                    true),
   ('Korisnički saldo',     'account_balance_wallet', true)
 on conflict (naziv) do nothing;

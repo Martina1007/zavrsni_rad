@@ -17,7 +17,7 @@
           <q-item-section>
             <div>
               <div class="tablica-oznaka">
-                <span class="tablica-oznaka__eu">HR</span>
+                <span class="tablica-oznaka__eu">{{ v.drzava || 'HR' }}</span>
                 <span class="tablica-oznaka__tekst">{{ v.registracija }}</span>
               </div>
             </div>
@@ -32,7 +32,7 @@
                 dense
                 :icon="postavke.zadanaRegistracija === v.registracija ? 'star' : 'star_border'"
                 color="accent"
-                @click="postaviZadano(v.registracija)"
+                @click="postaviZadano(v)"
               >
                 <q-tooltip>{{ $t('vozila.postaviZadano') }}</q-tooltip>
               </q-btn>
@@ -46,12 +46,31 @@
 
     <!-- Dijalog za dodavanje novog vozila -->
     <q-dialog v-model="prikaziFormu">
-      <q-card class="full-width" style="max-width: 400px">
+      <q-card class="full-width" style="max-width: 420px">
         <q-form @submit="spremi">
           <q-card-section>
             <div class="text-h6">{{ $t('vozila.novoVozilo') }}</div>
           </q-card-section>
           <q-card-section class="q-gutter-y-sm">
+            <q-select
+              v-model="novaDrzava"
+              :options="filtriraneDrzave"
+              option-value="value"
+              option-label="label"
+              emit-value
+              map-options
+              use-input
+              fill-input
+              hide-selected
+              input-debounce="0"
+              outlined
+              dense
+              :label="$t('plati.drzava')"
+              @filter="filtrirajDrzave"
+            >
+              <template #prepend><q-icon name="flag" color="primary" /></template>
+            </q-select>
+
             <q-input
               v-model="novaRegistracija"
               :label="$t('plati.registracija')"
@@ -84,22 +103,40 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import { dohvatiMojaVozila, dodajVozilo, obrisiVozilo, porukaGreskeBaze } from '@/services/parking'
 import { normalizirajRegistraciju, urediUnosRegistracije } from '@/services/anpr'
 import { postavke } from '@/services/postavke'
+import { dohvatiOpcijeDrzava } from '@/utils/drzave'
 
 const $q = useQuasar()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const vozila = ref([])
 const ucitavanje = ref(false)
 const prikaziFormu = ref(false)
+const novaDrzava = ref('HR')
 const novaRegistracija = ref('')
 const noviOpis = ref('')
 const spremanje = ref(false)
+
+const sveDrzave = computed(() => dohvatiOpcijeDrzava(locale.value))
+const upitDrzave = ref('')
+const filtriraneDrzave = computed(() => {
+  const q = upitDrzave.value.trim().toLowerCase()
+  if (!q) return sveDrzave.value
+  return sveDrzave.value.filter(
+    (d) => d.kod.toLowerCase().includes(q) || d.naziv.toLowerCase().includes(q),
+  )
+})
+
+function filtrirajDrzave(val, update) {
+  update(() => {
+    upitDrzave.value = val
+  })
+}
 
 async function ucitaj() {
   ucitavanje.value = true
@@ -115,20 +152,23 @@ async function ucitaj() {
 onMounted(ucitaj)
 
 function otvoriDodavanje() {
+  novaDrzava.value = postavke.zadanaDrzava || 'HR'
   novaRegistracija.value = ''
   noviOpis.value = ''
+  upitDrzave.value = ''
   prikaziFormu.value = true
 }
 
-function postaviZadano(reg) {
-  postavke.zadanaRegistracija = reg
-  $q.notify({ type: 'positive', message: t('vozila.zadanoPostavljeno', { reg }) })
+function postaviZadano(v) {
+  postavke.zadanaRegistracija = v.registracija
+  postavke.zadanaDrzava = v.drzava || 'HR'
+  $q.notify({ type: 'positive', message: t('vozila.zadanoPostavljeno', { reg: v.registracija }) })
 }
 
 async function spremi() {
   spremanje.value = true
   try {
-    await dodajVozilo(novaRegistracija.value, noviOpis.value)
+    await dodajVozilo(novaRegistracija.value, noviOpis.value, novaDrzava.value)
     prikaziFormu.value = false
     $q.notify({ type: 'positive', message: t('opcenito.spremljeno') })
     await ucitaj()

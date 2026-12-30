@@ -57,9 +57,15 @@ export async function dodajURed(podaci, adresaSlike) {
     vrijeme_kontrole: vrijemeKontrole,
     slika,
     foto: null,
+    zona_id: podaci.zonaId ?? null,
     registracija_unos: podaci.registracijaUnos.trim().toUpperCase(),
-    status_naplate: podaci.statusNaplate ?? null, // null = provjerit će se automatski kad se vrati internet
+    status_naplate: podaci.statusNaplate ?? null, // null = provjerit će se retroaktivno za vrijeme_kontrole
     karta_id: podaci.kartaId ?? null,
+    anpr_ocitano: podaci.anprOcitano ?? null,
+    anpr_pouzdanost: podaci.anprPouzdanost ?? null,
+    rucno_ispravljeno: Boolean(podaci.rucnoIspravljeno),
+    dpk_izdana: Boolean(podaci.dpkIzdana),
+    dpk_iznos: podaci.dpkIznos ?? null,
     lat: podaci.lat ?? null,
     lng: podaci.lng ?? null,
     napomena: podaci.napomena?.trim() || null,
@@ -96,15 +102,20 @@ export async function posaljiRed() {
 
     // Radimo na kopiji popisa jer makniIzReda mijenja reaktivni niz
     for (const zapis of [...mojRed.value]) {
-      // 1. Ako je zapis unesen bez interneta pa status naplate još nije provjeren, provjeri ga sada
+      // 1. Ako je zapis unesen bez interneta, provjeri status naplate U TRENUTKU KONTROLE (vrijeme_kontrole)
       if (!zapis.status_naplate) {
-        const provjera = await provjeriRegistraciju(zapis.registracija_unos)
-        zapis.status_naplate = provjera?.placeno ? 'placeno' : 'nije_placeno'
+        const provjera = await provjeriRegistraciju(
+          zapis.registracija_unos,
+          zapis.zona_id ?? null,
+          zapis.vrijeme_kontrole,
+        )
+        zapis.status_naplate =
+          provjera?.status_naplate || (provjera?.placeno ? 'placeno' : 'nije_placeno')
         zapis.karta_id = provjera?.karta_id ?? null
         spremiRed()
       }
 
-      // 2. Fotografija u Supabase Storage; putanju odmah pamtimo da se kod ponovnog prekida ne šalje dvaput
+      // 2. Fotografija u privatni Supabase Storage; putanju odmah pamtimo da se ne šalje dvaput
       if (zapis.slika && !zapis.foto) {
         zapis.foto = await spremiFotoKontrole(await slikaIzReda(zapis.slika))
         spremiRed()
@@ -112,9 +123,15 @@ export async function posaljiRed() {
 
       // 3. Zapisnik u tablicu kontrole s izvornim vremenom kada je uslikano
       await spremiKontrolu({
+        zonaId: zapis.zona_id ?? null,
         registracijaUnos: zapis.registracija_unos,
         statusNaplate: zapis.status_naplate,
         kartaId: zapis.karta_id,
+        anprOcitano: zapis.anpr_ocitano ?? null,
+        anprPouzdanost: zapis.anpr_pouzdanost ?? null,
+        rucnoIspravljeno: Boolean(zapis.rucno_ispravljeno),
+        dpkIzdana: Boolean(zapis.dpk_izdana),
+        dpkIznos: zapis.dpk_iznos ?? null,
         foto: zapis.foto,
         lat: zapis.lat,
         lng: zapis.lng,

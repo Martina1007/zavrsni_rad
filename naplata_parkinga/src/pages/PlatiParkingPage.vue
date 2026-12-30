@@ -5,7 +5,7 @@
         <div class="text-h6 text-weight-bold q-mb-md">{{ $t('plati.naslov') }}</div>
 
         <q-form class="q-gutter-md" @submit="potvrdiPlacanje">
-          <!-- 1. Registarska oznaka + brzi odabir spremljenih vozila -->
+          <!-- 1. Registarska oznaka + europska država + brzi odabir spremljenih vozila -->
           <div>
             <div v-if="vozila.length" class="q-mb-xs">
               <div class="text-caption text-grey-7 q-mb-xs">{{ $t('plati.spremljenaVozila') }}</div>
@@ -17,27 +17,57 @@
                 color="primary"
                 :text-color="registracija === v.registracija ? 'white' : 'primary'"
                 icon="directions_car"
-                @click="registracija = v.registracija"
+                @click="odaberiVozilo(v)"
               >
-                {{ v.registracija }}
+                {{ v.drzava || 'HR' }} · {{ v.registracija }}
               </q-chip>
             </div>
 
-            <q-input
-              v-model="registracija"
-              :label="$t('plati.registracija')"
-              :hint="$t('plati.registracijaUputa')"
-              outlined
-              maxlength="20"
-              input-class="text-uppercase text-weight-bold"
-              :rules="[
-                (v) => !!v?.trim() || $t('greske.obavezno'),
-                (v) => normalizirajRegistraciju(v).length >= 3 || $t('greske.neispravnaTablica'),
-              ]"
-              @update:model-value="(v) => (registracija = urediUnosRegistracije(v))"
-            >
-              <template #prepend><q-icon name="directions_car" color="primary" /></template>
-            </q-input>
+            <div class="row q-col-gutter-sm">
+              <div class="col-4">
+                <q-select
+                  v-model="drzava"
+                  :options="filtriraneDrzave"
+                  option-value="value"
+                  option-label="kod"
+                  emit-value
+                  map-options
+                  use-input
+                  fill-input
+                  hide-selected
+                  input-debounce="0"
+                  outlined
+                  :label="$t('plati.drzava')"
+                  @filter="filtrirajDrzave"
+                >
+                  <template #option="scope">
+                    <q-item v-bind="scope.itemProps" dense>
+                      <q-item-section>
+                        <q-item-label>{{ scope.opt.label }}</q-item-label>
+                      </q-item-section>
+                    </q-item>
+                  </template>
+                </q-select>
+              </div>
+              <div class="col-8">
+                <q-input
+                  v-model="registracija"
+                  :label="$t('plati.registracija')"
+                  :hint="$t('plati.registracijaUputa')"
+                  outlined
+                  maxlength="20"
+                  input-class="text-uppercase text-weight-bold"
+                  :rules="[
+                    (v) => !!v?.trim() || $t('greske.obavezno'),
+                    (v) =>
+                      normalizirajRegistraciju(v).length >= 3 || $t('greske.neispravnaTablica'),
+                  ]"
+                  @update:model-value="(v) => (registracija = urediUnosRegistracije(v))"
+                >
+                  <template #prepend><q-icon name="directions_car" color="primary" /></template>
+                </q-input>
+              </div>
+            </div>
 
             <!-- Informativna traka ako odabrano vozilo već ima aktivnu kartu -->
             <q-banner
@@ -98,19 +128,49 @@
             </div>
           </div>
 
-          <!-- 3. Trajanje (broj sati) -->
+          <!-- 3. Trajanje (1–24 h: stepper -/+ i brzi odabir) -->
           <div>
             <div class="text-subtitle2 q-mb-xs">{{ $t('plati.trajanje') }}</div>
-            <q-btn-toggle
-              v-model="brojSati"
-              :options="opcijeSati"
-              spread
-              unelevated
-              no-caps
-              toggle-color="primary"
-              color="grey-3"
-              text-color="dark"
-            />
+            <q-card flat bordered class="q-pa-sm">
+              <div class="row items-center justify-between no-wrap">
+                <q-btn
+                  round
+                  unelevated
+                  color="primary"
+                  icon="remove"
+                  :disable="brojSati <= 1"
+                  @click="promijeniSate(-1)"
+                />
+                <div class="text-center q-px-md">
+                  <div class="text-h5 text-weight-bold text-primary">
+                    {{ $t('plati.trajanjeSati', { sati: brojSati }) }}
+                  </div>
+                </div>
+                <q-btn
+                  round
+                  unelevated
+                  color="primary"
+                  icon="add"
+                  :disable="brojSati >= 24"
+                  @click="promijeniSate(1)"
+                />
+              </div>
+
+              <div class="row justify-center q-gutter-xs q-mt-sm">
+                <q-chip
+                  v-for="s in brziSati"
+                  :key="s"
+                  clickable
+                  dense
+                  :outline="brojSati !== s"
+                  color="primary"
+                  :text-color="brojSati === s ? 'white' : 'primary'"
+                  @click="brojSati = s"
+                >
+                  {{ s === 24 ? $t('plati.cijelidan') : `${s} h` }}
+                </q-chip>
+              </div>
+            </q-card>
           </div>
 
           <!-- 4. Način plaćanja -->
@@ -200,6 +260,7 @@ import { useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import { Geolocation } from '@capacitor/geolocation'
+import { korisnik } from '@/services/auth'
 import {
   dohvatiZone,
   dohvatiCacheZona,
@@ -215,11 +276,13 @@ import { normalizirajRegistraciju, urediUnosRegistracije } from '@/services/anpr
 import { postavke } from '@/services/postavke'
 import { online } from '@/services/mreza'
 import { formatEuro, formatSatMinuta, jeKartaAktivna } from '@/utils/format'
+import { dohvatiOpcijeDrzava } from '@/utils/drzave'
 
 const $q = useQuasar()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const router = useRouter()
 
+const drzava = ref(postavke.zadanaDrzava || 'HR')
 const registracija = ref(postavke.zadanaRegistracija || '')
 const zone = ref([])
 const zonaId = ref(null)
@@ -232,7 +295,33 @@ const lokacija = ref(null)
 const trazimLokaciju = ref(false)
 const slanje = ref(false)
 
-const opcijeSati = [1, 2, 3, 4, 5].map((s) => ({ label: `${s} h`, value: s }))
+const brziSati = [1, 2, 3, 4, 6, 12, 24]
+
+const sveDrzave = computed(() => dohvatiOpcijeDrzava(locale.value))
+const upitDrzave = ref('')
+const filtriraneDrzave = computed(() => {
+  const q = upitDrzave.value.trim().toLowerCase()
+  if (!q) return sveDrzave.value
+  return sveDrzave.value.filter(
+    (d) => d.kod.toLowerCase().includes(q) || d.naziv.toLowerCase().includes(q),
+  )
+})
+
+function filtrirajDrzave(val, update) {
+  update(() => {
+    upitDrzave.value = val
+  })
+}
+
+function odaberiVozilo(v) {
+  registracija.value = v.registracija
+  drzava.value = v.drzava || 'HR'
+}
+
+function promijeniSate(delta) {
+  const novi = brojSati.value + delta
+  if (novi >= 1 && novi <= 24) brojSati.value = novi
+}
 
 const aktivnaKartaOdabranogVozila = computed(() => {
   const norm = normalizirajRegistraciju(registracija.value)
@@ -267,7 +356,7 @@ async function ucitajPodatke() {
       dohvatiZone(true),
       dohvatiNacinePlacanja(),
       dohvatiMojaVozila(),
-      dohvatiMojeKarte(),
+      dohvatiMojeKarte(korisnik.value?.id),
     ])
     zone.value = z
     naciniPlacanja.value = np
@@ -275,7 +364,10 @@ async function ucitajPodatke() {
     mojeKarte.value = mk
     if (!zonaId.value && z.length) zonaId.value = z[0].id
     if (!nacinPlacanjaId.value && np.length) nacinPlacanjaId.value = np[0].id
-    if (!registracija.value && mv.length) registracija.value = mv[0].registracija
+    if (!registracija.value && mv.length) {
+      registracija.value = mv[0].registracija
+      drzava.value = mv[0].drzava || 'HR'
+    }
   } catch (err) {
     zone.value = dohvatiCacheZona()
     $q.notify({ type: 'negative', message: porukaGreskeBaze(err, t) })
@@ -292,6 +384,7 @@ async function izvrsiPlacanje() {
   try {
     await platiParking({
       registracija: registracija.value,
+      drzava: drzava.value,
       zonaId: zonaId.value,
       nacinPlacanjaId: nacinPlacanjaId.value,
       brojSati: brojSati.value,
@@ -307,10 +400,10 @@ async function izvrsiPlacanje() {
   }
 }
 
-async function izvrsiProduzenje(kartaId) {
+async function izvrsiProduzenje(kartaId, dodatniSati) {
   slanje.value = true
   try {
-    await produziParking(kartaId, 1)
+    await produziParking(kartaId, dodatniSati)
     $q.notify({ type: 'positive', message: t('karte.produzenoPoruka') })
     router.push('/karte')
   } catch (err) {
@@ -332,19 +425,41 @@ async function potvrdiPlacanje() {
   }
   slanje.value = false
 
-  // 1. Isto vozilo već ima aktivnu kartu u ISTOJ zoni -> ponudi produženje za +1h
+  // 1. Isto vozilo već ima aktivnu kartu u ISTOJ zoni -> ponudi produženje za odabrani broj sati (do 24 h)
   if (aktivna && Number(aktivna.zona_id) === Number(zonaId.value)) {
+    const trenutnoSati = Number(aktivna.broj_sati || 0)
+    const preostaloDoMax = Math.max(0, 24 - trenutnoSati)
+    if (preostaloDoMax <= 0) {
+      $q.notify({ type: 'warning', message: t('karte.dostignutMaksimum') })
+      return
+    }
+    const satiZaProduzenje = Math.min(brojSati.value, preostaloDoMax)
+    const poruka =
+      brojSati.value > preostaloDoMax
+        ? t('plati.maksimalnoSatiPoruka', {
+            trenutno: trenutnoSati,
+            dodatno: brojSati.value,
+            ostalo: preostaloDoMax,
+          })
+        : t('plati.vecPlacenoIstaZonaPoruka', {
+            reg: aktivna.registracija,
+            zona: aktivna.zona?.naziv || odabranaZona.value?.naziv || '',
+            vrijeme: formatSatMinuta(aktivna.vrijeme_isteka),
+            sati: satiZaProduzenje,
+          })
+
     $q.dialog({
       title: t('plati.vecPlacenoIstaZonaNaslov'),
-      message: t('plati.vecPlacenoIstaZonaPoruka', {
-        reg: aktivna.registracija,
-        zona: aktivna.zona?.naziv || odabranaZona.value?.naziv || '',
-        vrijeme: formatSatMinuta(aktivna.vrijeme_isteka),
-      }),
+      message: poruka,
       cancel: { label: t('opcenito.odustani'), flat: true, noCaps: true },
-      ok: { label: t('plati.produziZa1hGumb'), color: 'positive', unelevated: true, noCaps: true },
+      ok: {
+        label: t('plati.produziZaSateGumb', { sati: satiZaProduzenje }),
+        color: 'positive',
+        unelevated: true,
+        noCaps: true,
+      },
       persistent: true,
-    }).onOk(() => izvrsiProduzenje(aktivna.id))
+    }).onOk(() => izvrsiProduzenje(aktivna.id, satiZaProduzenje))
     return
   }
 

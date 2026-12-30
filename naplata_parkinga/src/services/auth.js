@@ -2,6 +2,8 @@
 // Prijavljeni korisnik i profil pamte se i u localStorage, pa prijava vrijedi i bez interneta
 import { ref, computed } from 'vue'
 import { supabase, jeSupabaseKonfiguriran } from '@/boot/supabase'
+import { ocistiKorisnickiCache } from '@/services/parking'
+import { postavke } from '@/services/postavke'
 
 const KLJUC_KORISNIK = 'naplata_parkinga_korisnik'
 const KLJUC_PROFIL = 'naplata_parkinga_profil'
@@ -120,6 +122,7 @@ export function osigurajAuth() {
         korisnik.value = null
         profil.value = null
         spremiLokalno(null, null)
+        ocistiKorisnickiCache()
       }
       // Nema sesije, a nije odjava -> vjerojatno nema interneta: korisnik ostaje zapamćen
     })
@@ -157,6 +160,10 @@ export async function odjava() {
     korisnik.value = null
     profil.value = null
     spremiLokalno(null, null)
+    ocistiKorisnickiCache()
+    postavke.zadanaRegistracija = ''
+    postavke.zadanaDrzava = 'HR'
+    postavke.aktivnaZonaKontroleId = null
   }
 }
 

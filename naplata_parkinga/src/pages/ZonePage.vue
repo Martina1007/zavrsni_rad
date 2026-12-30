@@ -30,7 +30,9 @@
                 class="q-ml-xs"
               />
             </q-item-label>
-            <q-item-label caption>{{ formatEuro(z.cijena_po_satu) }} / h</q-item-label>
+            <q-item-label caption>
+              {{ formatEuro(z.cijena_po_satu) }} / h · DPK: {{ formatEuro(z.cijena_dpk ?? 15) }}
+            </q-item-label>
             <q-item-label v-if="z.opis" caption>{{ z.opis }}</q-item-label>
           </q-item-section>
 
@@ -89,9 +91,22 @@
               />
             </div>
             <div class="col-6">
+              <q-input
+                v-model.number="forma.cijena_dpk"
+                :label="$t('zone.cijenaDpk')"
+                suffix="€"
+                type="number"
+                step="0.5"
+                min="0"
+                outlined
+                dense
+                :rules="[(v) => (typeof v === 'number' && v >= 0) || $t('greske.neispravanBroj')]"
+              />
+            </div>
+            <div class="col-4">
               <q-input v-model="forma.boja" :label="$t('zone.boja')" type="color" outlined dense />
             </div>
-            <div class="col-12">
+            <div class="col-8">
               <q-input v-model="forma.opis" :label="$t('zone.opis')" outlined dense />
             </div>
             <div class="col-12">
@@ -133,6 +148,7 @@ const forma = reactive({
   sifra: '',
   naziv: '',
   cijena_po_satu: 1,
+  cijena_dpk: 15,
   boja: '#1565c0',
   opis: '',
   aktivna: true,
@@ -154,6 +170,7 @@ function otvoriDodavanje() {
     sifra: '',
     naziv: '',
     cijena_po_satu: 1,
+    cijena_dpk: 15,
     boja: '#1565c0',
     opis: '',
     aktivna: true,
@@ -167,6 +184,7 @@ function otvoriUredivanje(z) {
     sifra: z.sifra,
     naziv: z.naziv,
     cijena_po_satu: Number(z.cijena_po_satu),
+    cijena_dpk: Number(z.cijena_dpk ?? 15),
     boja: z.boja,
     opis: z.opis || '',
     aktivna: Boolean(z.aktivna),
