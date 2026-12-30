@@ -1,0 +1,33 @@
+# Razvoj mobilne aplikacije za naplatu parkinga temeljene na automatskom prepoznavanju registarskih oznaka
+
+Završni rad — **Veleučilište u Rijeci**, stručni studij Informatike  
+Autorica: **Martina Antunović**
+
+## Struktura repozitorija
+
+- [`naplata_parkinga/`](naplata_parkinga/) — Hibridna mobilna aplikacija za naplatu i terensku kontrolu parkinga (**Quasar / Vue 3 + Capacitor 8 + Supabase**).
+  - Korisnički dio: prijava/registracija, spremljena vozila, kupnja i produženje parkirne karte, pregled aktivnih i prošlih karata, GPS lokacija parkiranog vozila.
+  - Administratorski dio: terenska kontrola kamerom uz ANPR prepoznavanje tablica, offline red za slanje, povijest kontrola i upravljanje zonama.
+- [`projekt_reg_oznake/`](projekt_reg_oznake/) — Modul računalnog vida i ANPR REST API poslužitelj (**FastAPI + YOLOv5s + fast-plate-ocr**).
+  - Skripte za pripremu skupa podataka, treniranje i usporedbu 4 YOLO modela (`YOLOv5s`, `YOLOv8s`, `YOLO11s`, `YOLO11n`), testni skup (`test/`) te lokalni REST API (`anpr_server.py`) za integraciju s mobilnom aplikacijom.
+
+## Brzo pokretanje
+
+### 1. ANPR (AI) poslužitelj
+```powershell
+cd projekt_reg_oznake
+.\.venv\Scripts\python.exe anpr_server.py
+```
+
+### 2. Mobilna aplikacija
+1. Kopirajte `naplata_parkinga/.env.example` u `naplata_parkinga/.env` i unesite `VITE_SUPABASE_URL` i `VITE_SUPABASE_ANON_KEY`.
+2. Pokrenite aplikaciju:
+```powershell
+cd naplata_parkinga
+npm install
+npm run dev
+```
+
+## Verzioniranje
+
+- **`v1.0`** — Polazna verzija (objedinjeni kod mobilne aplikacije i ANPR AI modula iz izvornih projekata prije nadogradnji za završni rad).
